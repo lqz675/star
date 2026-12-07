@@ -1,0 +1,30 @@
+{
+  "task_id": "X02",
+  "input_text": "加拿大和法国站都做一个黑五转盘，奖品和配置一模一样，每人 3 次机会，法语英语都要支持。",
+  "status": "clarification_required",
+  "config": null,
+  "issues": [
+    {
+      "path": "region",
+      "type": "ambiguous",
+      "message": "一条活动只能对应一个站点，需求同时提到了 加拿大站、法国站"
+    },
+    {
+      "path": "time_window.timezone",
+      "type": "ambiguous",
+      "message": "两个站点的默认时区不同，需要确认以哪个站点为准"
+    },
+    {
+      "path": "tiers[*].reward.currency",
+      "type": "ambiguous",
+      "message": "两个站点的币种不同，需要确认奖品币种与面值"
+    }
+  ],
+  "questions": [
+    "要拆成两个站点活动分别生成吗？",
+    "如果只做一个站点，请指定站点代码。",
+    "奖品面值是否按各站点币种分别设置？"
+  ],
+  "manual_edits": [],
+  "log_ref": "ai_log/X02.json"
+}

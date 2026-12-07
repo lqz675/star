@@ -1,0 +1,17 @@
+{
+  "task_id": "X01",
+  "input_text": "德国站双 12 做转盘，头奖中奖率 60%、二等奖 30%、三等奖 20%，每人 3 次机会，活动 12 月 10 日到 12 月 12 日。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T00:59:37+08:00",
+      "model": "o4-config-gen-1.0 (offline deterministic generator)",
+      "raw_output": "{\"status\": \"blocked\", \"issues\": [{\"path\": \"tiers[*].probability\", \"type\": \"invalid\", \"message\": \"各档中奖率之和为 60% + 30% + 20% = 110%，超过 100%，无法执行\"}], \"questions\": []}"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "output_file": "eval_outputs/X01.json",
+  "output_sha256": "1456525e0736a0dc1245f2876eedbcee911dbcac675ba917f6292834311f2425"
+}

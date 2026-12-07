@@ -1,0 +1,191 @@
+{
+  "task_id": "G01",
+  "input_text": "给中东与北非站做一个年末大促幸运转盘，四档奖品从高到低依次是：50 美元券、15 美元券、免邮、100 积分，每人整场 3 次机会，最多中 1 次，活动 11 月 20 日至 12 月 5 日，阿拉伯语和英语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-starwish-1.0",
+    "activity_id": "中东与北非_wheel_年末大促_2026",
+    "source_prompt": "给中东与北非站做一个年末大促幸运转盘，四档奖品从高到低依次是：50 美元券、15 美元券、免邮、100 积分，每人整场 3 次机会，最多中 1 次，活动 11 月 20 日至 12 月 5 日，阿拉伯语和英语。",
+    "gameplay": "wheel",
+    "region": "MENA",
+    "locales": [
+      "ar",
+      "en"
+    ],
+    "default_locale": "ar",
+    "time_window": {
+      "start": "2026-11-20T00:00:00+03:00",
+      "end": "2026-12-05T23:59:59+03:00",
+      "timezone": "Asia/Riyadh"
+    },
+    "limits": {
+      "per_user_draws": 3,
+      "per_user_wins": 1,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_50",
+        "probability": 0.01,
+        "stock_total": 20,
+        "reward": {
+          "type": "coupon",
+          "value": 50,
+          "currency": "USD"
+        },
+        "i18n": {
+          "ar": {
+            "name": "قسيمة 50 USD"
+          },
+          "en": {
+            "name": "50 USD coupon"
+          }
+        },
+        "display": {
+          "color": "#FFD479",
+          "icon": "star"
+        }
+      },
+      {
+        "prize_id": "T2_COUPON_15",
+        "probability": 0.05,
+        "stock_total": 150,
+        "reward": {
+          "type": "coupon",
+          "value": 15,
+          "currency": "USD"
+        },
+        "i18n": {
+          "ar": {
+            "name": "قسيمة 15 USD"
+          },
+          "en": {
+            "name": "15 USD coupon"
+          }
+        },
+        "display": {
+          "color": "#8FD3FF",
+          "icon": "ticket"
+        }
+      },
+      {
+        "prize_id": "T3_FREESHIP",
+        "probability": 0.2,
+        "stock_total": 800,
+        "reward": {
+          "type": "free_shipping",
+          "value": 1
+        },
+        "i18n": {
+          "ar": {
+            "name": "شحن مجاني"
+          },
+          "en": {
+            "name": "Free shipping"
+          }
+        },
+        "display": {
+          "color": "#B7F7C8",
+          "icon": "truck"
+        }
+      },
+      {
+        "prize_id": "T4_POINTS_100",
+        "probability": 0.3,
+        "stock_total": 3000,
+        "reward": {
+          "type": "points",
+          "value": 100
+        },
+        "i18n": {
+          "ar": {
+            "name": "100 نقطة"
+          },
+          "en": {
+            "name": "100 points"
+          }
+        },
+        "display": {
+          "color": "#FFB4C8",
+          "icon": "coin"
+        }
+      }
+    ],
+    "gameplay_rules": {},
+    "assumptions": [
+      {
+        "path": "time_window.timezone",
+        "value": "Asia/Riyadh",
+        "reason": "需求没有指定城市或时区，采用站点默认时区"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.01 / 0.05 / 0.2 / 0.3",
+        "reason": "需求没有给出各档概率，按档位价值递减配置，未中奖概率为 0.44"
+      },
+      {
+        "path": "tiers[*].stock_total",
+        "value": "20 / 150 / 800 / 3000",
+        "reason": "需求没有给出各档库存，按概率与预计参与量估算"
+      },
+      {
+        "path": "default_locale",
+        "value": "ar",
+        "reason": "需求列出了多种语言但没有指定默认语言，采用站点主语言"
+      }
+    ],
+    "copy": {
+      "ar": {
+        "title": "عجلة الحظ · MENA",
+        "subtitle": "لديك 3 محاولات",
+        "cta": "ابدأ الآن",
+        "rules": "3 محاولات لكل مستخدم، طوال الحملة. النتائج حسب المخزون والاحتمالات المعلنة."
+      },
+      "en": {
+        "title": "MENA Store · Lucky Wheel",
+        "subtitle": "You have 3 chances",
+        "cta": "Spin",
+        "rules": "3 chances per user. Valid for the whole campaign. Results are based on published odds and stock."
+      }
+    },
+    "theme": {
+      "style": "starry-night",
+      "primary": "#101a3a",
+      "secondary": "#ffd479",
+      "background": "#070b1d",
+      "text": "#FFFFFF",
+      "rtl": true,
+      "motifs": [
+        "star",
+        "sparkle"
+      ],
+      "font_hint": "system-ui"
+    },
+    "no_prize": {
+      "i18n": {
+        "ar": {
+          "text": "ليست هذه المرة - أمنيتك في الطريق."
+        },
+        "en": {
+          "text": "Not this time - your wish is still on its way."
+        }
+      }
+    },
+    "compliance": {
+      "show_probabilities": true,
+      "terms_url": ""
+    },
+    "ai": {
+      "generated_by": "o4-config-gen 1.0",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window"
+      ]
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G01.json"
+}

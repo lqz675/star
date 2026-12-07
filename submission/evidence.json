@@ -1,0 +1,100 @@
+{
+  "items": {
+    "CX-E01": [
+      {"type": "screenshot", "path": "screenshots/CX-E01_home.png", "note": "首屏一句话说明玩什么（许愿→组装星愿符→收星愿卡）、怎么玩（三步可点选）、能得到什么（本期最高 50 新元券、每天 3 次机会），并显示今日剩余次数。"}
+    ],
+    "CX-E02": [
+      {"type": "screenshot", "path": "screenshots/CX-E02_odds.png", "note": "规则与概率弹窗逐档公示概率、剩余名额、未中奖概率、参与次数和活动时间。"}
+    ],
+    "CX-E03": [
+      {"type": "screenshot", "path": "screenshots/CX-E03_after_draw.png", "note": "参与一次后，页面剩余次数由 3 变为 2，与 /api/draw 返回的 remaining_chances 一致。"},
+      {"type": "video", "ref": "00:05-00:09", "note": "视频中投下星愿后顶部剩余次数随结果实时更新。"}
+    ],
+    "CX-E04": [
+      {"type": "screenshot", "path": "screenshots/CX-E04_win_card.png", "note": "中奖结果卡显示本次星愿符、奖品名称、面值与使用方式；奖品名称和数值与活动配置一致。"},
+      {"type": "screenshot", "path": "screenshots/CX-E04_win.png", "note": "中奖结果在手机宽度下的完整上下文，剩余次数同步更新。"}
+    ],
+    "CX-E05": [
+      {"type": "screenshot", "path": "screenshots/CX-E05_miss_card.png", "note": "未中奖时展示“星愿还在路上”的祝福、星愿符和下一步，不是空白页。"}
+    ],
+    "CX-E06": [
+      {"type": "screenshot", "path": "screenshots/CX-E06_no_chances_card.png", "note": "次数用完后按钮禁用，结果卡提示今天已用完、明天 0 点刷新，并提供生成星愿卡的下一步。"},
+      {"type": "video", "ref": "00:15-00:18", "note": "视频中连续用完 3 次后，按钮变为“今日星愿已用完”。"}
+    ],
+    "CX-E07": [
+      {"type": "screenshot", "path": "screenshots/CX-E07_upcoming.png", "note": "活动未开始时显示“活动还没开始”、开始时间和可做的下一步。"},
+      {"type": "screenshot", "path": "screenshots/CX-E07_ended.png", "note": "活动已结束时显示“本次活动已结束”的明确提示。"}
+    ],
+    "CX-E08": [
+      {"type": "screenshot", "path": "screenshots/CX-E08_soldout_full.png", "note": "全部档位库存为 0 时，奖品列表逐档显示“已抢光”，参与结果提示名额已抢光。"},
+      {"type": "screenshot", "path": "screenshots/CX-E08_soldout_card.png", "note": "库存耗尽后的结果反馈卡：不伪造中奖，说明这份礼物被抢光并给出下一步。"}
+    ],
+    "CX-E09": [
+      {"type": "screenshot", "path": "screenshots/CX-E09_network_card.png", "note": "请求被中断时显示“星愿信号有点弱”，明确不会显示假中奖；随后同步 /api/me，说明本次没有扣除次数。"},
+      {"type": "video", "ref": "00:24-00:27", "note": "视频中拦截请求演示出错提示，并同步真实剩余次数，不显示假中奖。"}
+    ],
+    "CX-E10": [
+      {"type": "screenshot", "path": "screenshots/CX-E10_loading.png", "note": "点击后按钮立即禁用并显示“星愿正在落水…”加载态，结果返回前不能重复点击。"},
+      {"type": "video", "ref": "00:04-00:05", "note": "视频中结果返回前的加载与按钮禁用状态。"}
+    ],
+    "CX-E11": [
+      {"type": "screenshot", "path": "screenshots/CX-E11_mobile375.png", "note": "375px 手机宽度下的完整页面：三步组装、奖品概率、星愿日历、星愿册、分享和玩法说明均可使用。"}
+    ],
+    "CX-E12": [
+      {"type": "screenshot", "path": "screenshots/CX-E12_ai_copy.png", "note": "规则页的 AI 文案声明：AI 只负责文案与本地化，不参与判定，也不会向用户承诺没有抽中的奖品。"}
+    ],
+    "CX-CARD": [],
+    "CX-R": [
+      {"type": "video", "ref": "00:02-00:18", "note": "消费者完整一轮：选愿望、挑星光、盖星愿符、投下星愿、中奖/未中奖反馈、集齐星愿符解锁星愿卡。"}
+    ],
+    "OPS-01": [
+      {"type": "screenshot", "path": "screenshots/OPS-01_preview.png", "note": "一句话生成后先展示完整草稿、补全声明与校验结果，只有点击“确认并生效（新活动）”才会写入活动。"},
+      {"type": "screenshot", "path": "screenshots/OPS-01_applied.png", "note": "确认后版本历史新增“一句话生成”，当前活动与库存切换为新配置。"},
+      {"type": "video", "ref": "00:29-00:32", "note": "视频中生成草稿、预览、点击确认后生效的完整过程。"}
+    ],
+    "OPS-02": [
+      {"type": "screenshot", "path": "screenshots/OPS-02_blocked.png", "note": "X01 三档概率之和为 110%，程序在预览阶段拦截，指出 tiers[*].probability 并说明超过 100% 的原因，不生成可生效配置。"}
+    ],
+    "OPS-03": [
+      {"type": "screenshot", "path": "screenshots/OPS-03_assumptions.png", "note": "生成草稿明确列出系统补全的 4 个参数：时区、各档概率、各档库存、默认语言，并给出补全理由。"}
+    ],
+    "OPS-04": [
+      {"type": "screenshot", "path": "screenshots/OPS-04_diff.png", "note": "一句话修改后展示逐字段差异：头奖库存 20→50，其余字段不变；补全声明中的库存值同步更新。"},
+      {"type": "video", "ref": "00:33-00:35", "note": "视频中修改预览与逐字段差异表。"}
+    ],
+    "OPS-05": [
+      {"type": "screenshot", "path": "screenshots/OPS-05_before.png", "note": "M02 修改前：120 次成功参与、120 个用户，每人 1 次基础机会，30 SGD 券与免邮的已发放数量可见。"},
+      {"type": "screenshot", "path": "screenshots/OPS-05_after.png", "note": "M02 修改后：仍为 120 次参与、120 个用户，版本新增“一句话修改（保留数据）”，基础次数变为 2，各档已发放数量不变。"},
+      {"type": "screenshot", "path": "screenshots/OPS-05_user_before.png", "note": "同一用户修改前已用掉 1/1 次，显示今日已用完。"},
+      {"type": "screenshot", "path": "screenshots/OPS-05_user_after.png", "note": "同一用户修改后已用次数与中奖记录保留，剩余次数按新上限变为 1/2。"},
+      {"type": "video", "ref": "00:38-00:43", "note": "视频中先展示 120 次参与，再进行进行中修改并生效，参与数与用户数保持不变。"}
+    ],
+    "OPS-06": [
+      {"type": "screenshot", "path": "screenshots/OPS-06_versions.png", "note": "版本历史保留每次生成、修改、回滚的配置摘要。"},
+      {"type": "screenshot", "path": "screenshots/OPS-06_rollback.png", "note": "回滚到版本 2 后提示“已回滚到版本 2，数据已保留”，版本历史新增回滚记录。"},
+      {"type": "video", "ref": "00:35-00:38", "note": "视频中执行版本回滚并显示确认提示。"}
+    ],
+    "OPS-07": [
+      {"type": "screenshot", "path": "screenshots/OPS-07_reuse.png", "note": "复用 M03 到沙特站：差异表显示 region MENA→SA、两张券的币种 USD→SAR，时间与次数保持不变。"},
+      {"type": "video", "ref": "00:36-00:38", "note": "视频中生成跨站点复用预览与差异表。"}
+    ],
+    "OPS-08": [
+      {"type": "screenshot", "path": "screenshots/OPS-08_rule_summary.png", "note": "运营可读到一段人话规则摘要：站点、玩法、时间、次数、中奖上限、各档概率/库存和未中奖概率，与配置一致。"}
+    ],
+    "ENG-03": [
+      {"type": "code", "path": "src/server.py", "lines": "182-205", "note": "Activity.draw 在同一把锁内完成次数检查、概率抽取、中奖上限/库存判断、写回 issued、total_draws 和用户记录，保证单次参与原子性。"},
+      {"type": "code", "path": "src/server.py", "lines": "210-217", "note": "进行中修改只替换配置，按 prize_id 保留已发放数量和用户记录；新库存小于已发放时拒绝生效。"},
+      {"type": "code", "path": "src/server.py", "lines": "257-259", "note": "App.draw 在全局 RLock 内调用 Activity.draw，单进程多线程下不会出现并发超发或同一用户超次数。"}
+    ],
+    "ENG-04": [],
+    "CR-01": [],
+    "CR-02": [
+      {"type": "video", "ref": "00:02-00:18", "note": "相比常见“点一下转盘”玩法，作品把一次点击拆成三步组装（愿望×星光×星愿符），结果卡与星愿卡都带上本次星愿符，并用星愿册收集，形成可重复的探索目标。"},
+      {"type": "screenshot", "path": "screenshots/CX-E13_album.png", "note": "星愿册：今天用 3 种不同星愿符后 3/3，解锁“星河卡”；同时显示连续天数与“长明灯”目标。"}
+    ],
+    "CR-03": [
+      {"type": "video", "ref": "00:00-00:57", "note": "演示视频覆盖消费者完整一轮（含三步组装与星愿册）、一句话生成、一句话修改、进行中修改保留数据、版本回滚、跨站点复用、异常/加载状态；00:44-00:57 为官方 checker 实机运行与通过结果。"}
+    ],
+    "CR-04": []
+  }
+}

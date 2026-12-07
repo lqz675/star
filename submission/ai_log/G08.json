@@ -1,0 +1,17 @@
+{
+  "task_id": "G08",
+  "input_text": "墨西哥站返校季做一个惊喜盲盒，每人每天可以开 1 个，整场最多中 1 次，奖品分三档从高到低：100 墨西哥比索券 150 张、30 比索券 600 张、积分 200 点共 3000 份，活动从 8 月 10 日到 8 月 20 日，西班牙语。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T00:59:37+08:00",
+      "model": "o4-config-gen-1.0 (offline deterministic generator)",
+      "raw_output": "{\"schema_version\": \"o4-starwish-1.0\", \"activity_id\": \"墨西哥_mystery_box_返校季_2026\", \"source_prompt\": \"墨西哥站返校季做一个惊喜盲盒，每人每天可以开 1 个，整场最多中 1 次，奖品分三档从高到低：100 墨西哥比索券 150 张、30 比索券 600 张、积分 200 点共 3000 份，活动从 8 月 10 日到 8 月 20 日，西班牙语。\", \"gameplay\": \"mystery_box\", \"region\": \"MX\", \"locales\": [\"es-MX\"], \"default_locale\": \"es-MX\", \"time_window\": {\"start\": \"2026-08-10T00:00:00-06:00\", \"end\": \"2026-08-20T23:59:59-06:00\", \"timezone\": \"America/Mexico_City\"}, \"limits\": {\"per_user_draws\": 1, \"per_user_wins\": 1, \"reset_period\": \"daily\"}, \"tiers\": [{\"prize_id\": \"T1_COUPON_100\", \"probability\": 0.01, \"stock_total\": 150, \"reward\": {\"type\": \"coupon\", \"value\": 100, \"currency\": \"MXN\"}, \"i18n\": {\"es-MX\": {\"name\": \"Cupón de 100 MXN\"}}, \"display\": {\"color\": \"#FFD479\", \"icon\": \"star\"}}, {\"prize_id\": \"T2_COUPON_30\", \"probability\": 0.05, \"stock_total\": 600, \"reward\": {\"type\": \"coupon\", \"value\": 30, \"currency\": \"MXN\"}, \"i18n\": {\"es-MX\": {\"name\": \"Cupón de 30 MXN\"}}, \"display\": {\"color\": \"#8FD3FF\", \"icon\": \"ticket\"}}, {\"prize_id\": \"T3_POINTS_200\", \"probability\": 0.2, \"stock_total\": 3000, \"reward\": {\"type\": \"points\", \"value\": 200}, \"i18n\": {\"es-MX\": {\"name\": \"200 puntos\"}}, \"display\": {\"color\": \"#B7F7C8\", \"icon\": \"truck\"}}], \"gameplay_rules\": {}, \"assumptions\": [{\"path\": \"time_window.timezone\", \"value\": \"America/Mexico_City\", \"reason\": \"需求没有指定城市或时区，采用站点默认时区\"}, {\"path\": \"tiers[*].probability\", \"value\": \"0.01 / 0.05 / 0.2\", \"reason\": \"需求没有给出各档概率，按档位价值递减配置，未中奖概率为 0.74\"}], \"copy\": {\"es-MX\": {\"title\": \"MX · Campaña\", \"subtitle\": \"Tienes 1 oportunidad\", \"cta\": \"Abrir caja\", \"rules\": \"1 oportunidad por persona. Se renueva cada día. Resultados según stock y probabilidades publicadas.\"}}, \"theme\": {\"style\": \"starry-night\", \"primary\": \"#101a3a\", \"secondary\": \"#ffd479\", \"background\": \"#070b1d\", \"text\": \"#FFFFFF\", \"rtl\": false, \"motifs\": [\"star\", \"sparkle\"], \"font_hint\": \"system-ui\"}, \"no_prize\": {\"i18n\": {\"es-MX\": {\"text\": \"No fue esta vez - tu deseo sigue en camino.\"}}}, \"compliance\": {\"show_probabilities\": true, \"terms_url\": \"\"}, \"ai\": {\"generated_by\": \"o4-config-gen 1.0\", \"editable_fields\": [\"tiers\", \"limits\", \"copy\", \"theme\", \"time_window\"]}}"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "output_file": "eval_outputs/G08.json",
+  "output_sha256": "ba2eff16170140a843580eee6f717eec8b978a74c71ed8bc5cc50fa4fc66afb6"
+}

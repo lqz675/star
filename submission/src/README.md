@@ -1,0 +1,42 @@
+# 星愿池 · 运行说明
+
+## 启动
+
+在 `submission/` 根目录执行：
+
+```bash
+python3 src/server.py --port 8000
+```
+
+Windows 上把 `python3` 换成 `python`。Python 端只需要 3.9+ 标准库；页面内的星空引擎是随包内置的 MIT 依赖（`web/vendor/starflow.js`），不需要联网安装。
+
+- 消费者页面：http://127.0.0.1:8000/
+- 运营工作台：http://127.0.0.1:8000/admin
+- 健康检查：http://127.0.0.1:8000/api/health
+- 默认活动配置：`src/demo_config.json`
+- 统一接口：`POST /api/draw`、`GET /api/stats`、`POST /api/reset`
+- 可选 reset 令牌：设置环境变量 `O4_RESET_TOKEN` 后，`/api/reset` 需要请求头 `X-Reset-Token`
+
+## checker 之后
+
+官方 checker 会把服务切换到过期的测试活动。继续手动体验时，重启服务，或把 `src/demo_config.json` POST 到 `/api/reset` 恢复演示活动：
+
+```bash
+python3 - <<'PY'
+import json, urllib.request
+cfg = json.load(open("src/demo_config.json", encoding="utf-8"))
+req = urllib.request.Request("http://127.0.0.1:8000/api/reset",
+                             data=json.dumps(cfg).encode("utf-8"),
+                             headers={"Content-Type": "application/json"}, method="POST")
+print(urllib.request.urlopen(req).read().decode())
+PY
+```
+
+## 开发辅助脚本
+
+- `src/generate_eval.py`：重新生成 14 条评测输出与 `ai_log/`（需要官方资料包的 `06_需求评测集/inputs.json`）；
+- `src/make_snapshots.py`：生成 M02 进行中修改的前后统计快照（需要先启动服务）；
+- `src/config_gen.py`：离线一句话配置解析、补全声明、校验与差异；
+- `src/server.py`：统一接口、运营接口、静态页面与版本管理。
+
+所有活动、站点、奖品、用户与文案均为虚构数据；提交目录中没有密钥或 `.env` 文件。

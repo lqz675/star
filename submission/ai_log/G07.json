@@ -1,0 +1,17 @@
+{
+  "task_id": "G07",
+  "input_text": "新加坡站会员日做一个导购测试，答完 5 道穿搭题后抽一次奖，分享结果额外再抽 1 次，奖品分两档从高到低：30 新加坡元券 200 张、免邮 1000 张，每人整场限 1 次基础参与机会，不限中奖次数，活动 12 月 8 日至 12 月 10 日，英语。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T00:59:37+08:00",
+      "model": "o4-config-gen-1.0 (offline deterministic generator)",
+      "raw_output": "{\"schema_version\": \"o4-starwish-1.0\", \"activity_id\": \"新加坡_quiz_会员日_2026\", \"source_prompt\": \"新加坡站会员日做一个导购测试，答完 5 道穿搭题后抽一次奖，分享结果额外再抽 1 次，奖品分两档从高到低：30 新加坡元券 200 张、免邮 1000 张，每人整场限 1 次基础参与机会，不限中奖次数，活动 12 月 8 日至 12 月 10 日，英语。\", \"gameplay\": \"quiz\", \"region\": \"SG\", \"locales\": [\"en\"], \"default_locale\": \"en\", \"time_window\": {\"start\": \"2026-12-08T00:00:00+08:00\", \"end\": \"2026-12-10T23:59:59+08:00\", \"timezone\": \"Asia/Singapore\"}, \"limits\": {\"per_user_draws\": 1, \"per_user_wins\": null, \"reset_period\": \"none\"}, \"tiers\": [{\"prize_id\": \"T1_COUPON_30\", \"probability\": 0.02, \"stock_total\": 200, \"reward\": {\"type\": \"coupon\", \"value\": 30, \"currency\": \"SGD\"}, \"i18n\": {\"en\": {\"name\": \"30 SGD coupon\"}}, \"display\": {\"color\": \"#FFD479\", \"icon\": \"star\"}}, {\"prize_id\": \"T2_FREESHIP\", \"probability\": 0.1, \"stock_total\": 1000, \"reward\": {\"type\": \"free_shipping\", \"value\": 1}, \"i18n\": {\"en\": {\"name\": \"Free shipping\"}}, \"display\": {\"color\": \"#8FD3FF\", \"icon\": \"ticket\"}}], \"gameplay_rules\": {\"share_bonus_draws\": 1, \"quiz_questions\": 5}, \"assumptions\": [{\"path\": \"tiers[*].probability\", \"value\": \"0.02 / 0.1\", \"reason\": \"需求没有给出各档概率，按档位价值递减配置，未中奖概率为 0.88\"}], \"copy\": {\"en\": {\"title\": \"SG Store · Style Quiz\", \"subtitle\": \"You have 1 chance\", \"cta\": \"Start quiz\", \"rules\": \"1 chance per user. Valid for the whole campaign. Results are based on published odds and stock.\"}}, \"theme\": {\"style\": \"starry-night\", \"primary\": \"#101a3a\", \"secondary\": \"#ffd479\", \"background\": \"#070b1d\", \"text\": \"#FFFFFF\", \"rtl\": false, \"motifs\": [\"star\", \"sparkle\"], \"font_hint\": \"system-ui\"}, \"no_prize\": {\"i18n\": {\"en\": {\"text\": \"Not this time - your wish is still on its way.\"}}}, \"compliance\": {\"show_probabilities\": true, \"terms_url\": \"\"}, \"ai\": {\"generated_by\": \"o4-config-gen 1.0\", \"editable_fields\": [\"tiers\", \"limits\", \"copy\", \"theme\", \"time_window\"]}}"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "output_file": "eval_outputs/G07.json",
+  "output_sha256": "ec2c39c994873cd29f21f840b284bd21d1ba6abd62135ae90968d380e2903f3f"
+}

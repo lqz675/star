@@ -1,0 +1,92 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星愿池 · 运营工作台</title>
+  <link rel="stylesheet" href="/static/admin.css">
+</head>
+<body class="admin-body">
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/admin"><span class="brand-mark">✦</span><span>星愿池 · 运营工作台</span></a>
+    <div class="top-actions">
+      <a class="ghost small" href="/" target="_blank" rel="noopener">打开消费者页面</a>
+      <button id="refreshBtn" class="ghost small">刷新数据</button>
+    </div>
+  </header>
+
+  <main class="admin">
+    <h1>一句话，把活动搭起来</h1>
+    <p class="sub">AI 生成草稿 → 程序校验 → 运营预览确认 → 生效。生成阶段不会改动正在运行的活动；勾选“进行中修改”时会保留已发放数量和用户记录。</p>
+
+    <div class="stats-strip">
+      <div class="stat"><div class="k">当前活动</div><div class="v" id="statActivity">—</div></div>
+      <div class="stat"><div class="k">成功参与</div><div class="v" id="statDraws">0</div></div>
+      <div class="stat"><div class="k">参与用户</div><div class="v" id="statUsers">0</div></div>
+      <div class="stat"><div class="k">剩余库存</div><div class="v" id="statStock">0</div></div>
+    </div>
+
+    <div class="admin-grid">
+      <div>
+        <section class="card section">
+          <h2>① 一句话生成新活动</h2>
+          <textarea id="genPrompt" class="textarea" placeholder="例如：给新加坡站做一个会员日穿搭测试，答完 5 道题抽一次奖，分享结果额外再抽 1 次。奖品是 30 新元券 200 张、免邮 1000 张，每人整场 1 次基础机会，不限中奖次数，活动 12 月 8 日至 10 日，英语。"></textarea>
+          <div class="chips" id="genChips"></div>
+          <div class="row" style="margin-top:10px">
+            <button class="primary-btn" id="genBtn">AI 生成草稿</button>
+            <button class="secondary-btn" id="genClearBtn">清空</button>
+            <span class="micro" id="genHint">生成后先预览，点击“确认并生效”才会写入活动。</span>
+          </div>
+          <div id="genResult" class="draft"></div>
+        </section>
+
+        <section class="card section">
+          <h2>② 一句话修改 / 复用当前活动</h2>
+          <textarea id="modPrompt" class="textarea" placeholder="例如：头奖库存再追加 30 份，其他不变。 / 把当前转盘复制一份给爱尔兰站，币种换成欧元，时间从 12 月 1 日到 12 月 7 日，都柏林时间，其余配置不变。"></textarea>
+          <div class="chips" id="modChips"></div>
+          <div class="row" style="margin-top:10px">
+            <button class="primary-btn" id="modBtn">生成修改预览</button>
+            <button class="secondary-btn" id="modClearBtn">清空</button>
+            <span class="micro">修改预览会显示逐字段差异；进行中修改可保留已发放数据。</span>
+          </div>
+          <div id="modResult" class="draft"></div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="card section">
+          <div class="card-head" style="margin-bottom:8px">
+            <h2 style="margin:0">当前活动与库存</h2>
+            <button class="text-btn" id="exportBtn">导出最小配置</button>
+          </div>
+          <div class="summary-box" id="currentSummary">加载中…</div>
+          <div style="margin-top:12px" id="tiersTable"></div>
+          <div id="exportBox" class="hidden" style="margin-top:10px">
+            <pre class="json" id="exportJson"></pre>
+          </div>
+        </section>
+
+        <section class="card section">
+          <h2>版本历史</h2>
+          <p class="micro" style="margin-top:0">每次确认生效都会留下版本；回滚只替换配置，默认保留已发放数量和用户记录。</p>
+          <div class="versions" id="versions"></div>
+        </section>
+
+        <section class="card section">
+          <h2>规则摘要（人话）</h2>
+          <div class="summary-box" id="ruleSummary">加载中…</div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <span>星愿池 · 运营工作台 · 所有奖品、站点与用户数据均为虚构</span>
+    <span><a href="/" target="_blank" rel="noopener">消费者页面</a></span>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

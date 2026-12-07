@@ -1,0 +1,23 @@
+{
+  "task_id": "M02",
+  "taken_at": "2026-12-08T01:00:00+08:00",
+  "stats": {
+    "activity_id": "新加坡_quiz_会员日_2026",
+    "status": "open",
+    "server_time": "2026-12-07T17:00:00+00:00",
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_30",
+        "stock_total": 200,
+        "issued": 2
+      },
+      {
+        "prize_id": "T2_FREESHIP",
+        "stock_total": 1000,
+        "issued": 9
+      }
+    ],
+    "total_draws": 150,
+    "unique_users": 150
+  }
+}

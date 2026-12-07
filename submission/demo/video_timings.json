@@ -1,0 +1,23 @@
+﻿{
+  "consumer_home": 1.0,
+  "assemble_wish": 2.1,
+  "assemble_color": 2.9,
+  "assemble_sigil": 3.8,
+  "draw1": 4.3,
+  "result1": 5.5,
+  "draw2": 9.5,
+  "draw3": 14.3,
+  "album": 18.0,
+  "share_modal": 20.8,
+  "network_error": 24.9,
+  "admin_home": 27.9,
+  "gen_preview": 30.0,
+  "gen_applied": 31.0,
+  "mod_diff": 33.5,
+  "rollback": 36.0,
+  "reuse_diff": 37.0,
+  "preserve_before": 38.5,
+  "preserve_diff": 42.0,
+  "preserve_after": 43.0,
+  "checker": 44.0
+}

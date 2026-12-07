@@ -1,0 +1,117 @@
+{
+  "task_id": "G05",
+  "input_text": "澳大利亚站年中清仓做一个转盘活动，奖品分两档：10 澳元券 300 张、免邮 1500 张，每人整场 5 次机会，不限中奖次数，活动从 6 月 15 日到 6 月 21 日，悉尼时间，英语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-starwish-1.0",
+    "activity_id": "澳大利亚_wheel_年中清仓_2026",
+    "source_prompt": "澳大利亚站年中清仓做一个转盘活动，奖品分两档：10 澳元券 300 张、免邮 1500 张，每人整场 5 次机会，不限中奖次数，活动从 6 月 15 日到 6 月 21 日，悉尼时间，英语。",
+    "gameplay": "wheel",
+    "region": "AU",
+    "locales": [
+      "en"
+    ],
+    "default_locale": "en",
+    "time_window": {
+      "start": "2026-06-15T00:00:00+10:00",
+      "end": "2026-06-21T23:59:59+10:00",
+      "timezone": "Australia/Sydney"
+    },
+    "limits": {
+      "per_user_draws": 5,
+      "per_user_wins": null,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_10",
+        "probability": 0.02,
+        "stock_total": 300,
+        "reward": {
+          "type": "coupon",
+          "value": 10,
+          "currency": "AUD"
+        },
+        "i18n": {
+          "en": {
+            "name": "10 AUD coupon"
+          }
+        },
+        "display": {
+          "color": "#FFD479",
+          "icon": "star"
+        }
+      },
+      {
+        "prize_id": "T2_FREESHIP",
+        "probability": 0.1,
+        "stock_total": 1500,
+        "reward": {
+          "type": "free_shipping",
+          "value": 1
+        },
+        "i18n": {
+          "en": {
+            "name": "Free shipping"
+          }
+        },
+        "display": {
+          "color": "#8FD3FF",
+          "icon": "ticket"
+        }
+      }
+    ],
+    "gameplay_rules": {},
+    "assumptions": [
+      {
+        "path": "tiers[*].probability",
+        "value": "0.02 / 0.1",
+        "reason": "需求没有给出各档概率，按档位价值递减配置，未中奖概率为 0.88"
+      }
+    ],
+    "copy": {
+      "en": {
+        "title": "AU Store · Lucky Wheel",
+        "subtitle": "You have 5 chances",
+        "cta": "Spin",
+        "rules": "5 chances per user. Valid for the whole campaign. Results are based on published odds and stock."
+      }
+    },
+    "theme": {
+      "style": "starry-night",
+      "primary": "#101a3a",
+      "secondary": "#ffd479",
+      "background": "#070b1d",
+      "text": "#FFFFFF",
+      "rtl": false,
+      "motifs": [
+        "star",
+        "sparkle"
+      ],
+      "font_hint": "system-ui"
+    },
+    "no_prize": {
+      "i18n": {
+        "en": {
+          "text": "Not this time - your wish is still on its way."
+        }
+      }
+    },
+    "compliance": {
+      "show_probabilities": true,
+      "terms_url": ""
+    },
+    "ai": {
+      "generated_by": "o4-config-gen 1.0",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window"
+      ]
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G05.json"
+}

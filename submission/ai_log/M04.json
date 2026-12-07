@@ -1,0 +1,17 @@
+{
+  "task_id": "M04",
+  "input_text": "把 G05 的澳大利亚转盘复制一份给爱尔兰站用于年末大促，币种换成欧元，时间从 12 月 1 日到 12 月 7 日，都柏林时间，其余配置不变。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T00:59:37+08:00",
+      "model": "o4-config-gen-1.0 (offline deterministic generator)",
+      "raw_output": "{\"schema_version\": \"o4-starwish-1.0\", \"activity_id\": \"爱尔兰_wheel_年末大促_2026\", \"source_prompt\": \"把 G05 的澳大利亚转盘复制一份给爱尔兰站用于年末大促，币种换成欧元，时间从 12 月 1 日到 12 月 7 日，都柏林时间，其余配置不变。\", \"gameplay\": \"wheel\", \"region\": \"IE\", \"locales\": [\"en\"], \"default_locale\": \"en\", \"time_window\": {\"start\": \"2026-12-01T00:00:00+00:00\", \"end\": \"2026-12-07T23:59:59+00:00\", \"timezone\": \"Europe/Dublin\"}, \"limits\": {\"per_user_draws\": 5, \"per_user_wins\": null, \"reset_period\": \"none\"}, \"tiers\": [{\"prize_id\": \"T1_COUPON_10\", \"probability\": 0.02, \"stock_total\": 300, \"reward\": {\"type\": \"coupon\", \"value\": 10, \"currency\": \"EUR\"}, \"i18n\": {\"en\": {\"name\": \"10 AUD coupon\"}}, \"display\": {\"color\": \"#FFD479\", \"icon\": \"star\"}}, {\"prize_id\": \"T2_FREESHIP\", \"probability\": 0.1, \"stock_total\": 1500, \"reward\": {\"type\": \"free_shipping\", \"value\": 1}, \"i18n\": {\"en\": {\"name\": \"Free shipping\"}}, \"display\": {\"color\": \"#8FD3FF\", \"icon\": \"ticket\"}}], \"gameplay_rules\": {}, \"assumptions\": [{\"path\": \"tiers[*].probability\", \"value\": \"0.02 / 0.1\", \"reason\": \"需求没有给出各档概率，按档位价值递减配置，未中奖概率为 0.88\"}], \"copy\": {\"en\": {\"title\": \"AU Store · Lucky Wheel\", \"subtitle\": \"You have 5 chances\", \"cta\": \"Spin\", \"rules\": \"5 chances per user. Valid for the whole campaign. Results are based on published odds and stock.\"}}, \"theme\": {\"style\": \"starry-night\", \"primary\": \"#101a3a\", \"secondary\": \"#ffd479\", \"background\": \"#070b1d\", \"text\": \"#FFFFFF\", \"rtl\": false, \"motifs\": [\"star\", \"sparkle\"], \"font_hint\": \"system-ui\"}, \"no_prize\": {\"i18n\": {\"en\": {\"text\": \"Not this time - your wish is still on its way.\"}}}, \"compliance\": {\"show_probabilities\": true, \"terms_url\": \"\"}, \"ai\": {\"generated_by\": \"o4-config-gen 1.0\", \"editable_fields\": [\"tiers\", \"limits\", \"copy\", \"theme\", \"time_window\"]}}"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "output_file": "eval_outputs/M04.json",
+  "output_sha256": "dfe327990169304b93e6ed2ecda8145c5ccb8761b62e3d08f47326fc0bd50a86"
+}

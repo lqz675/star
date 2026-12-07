@@ -1,0 +1,17 @@
+{
+  "task_id": "G04",
+  "input_text": "巴西站周年庆做一个三人拼团开奖，团长多一次抽奖机会，奖品只有一档：100 巴西雷亚尔券，共 300 张，每人最多参与 1 次，不限中奖次数，活动从 12 月 1 日到 12 月 7 日，圣保罗时间，葡萄牙语。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T00:59:37+08:00",
+      "model": "o4-config-gen-1.0 (offline deterministic generator)",
+      "raw_output": "{\"schema_version\": \"o4-starwish-1.0\", \"activity_id\": \"巴西_group_buy_周年庆_2026\", \"source_prompt\": \"巴西站周年庆做一个三人拼团开奖，团长多一次抽奖机会，奖品只有一档：100 巴西雷亚尔券，共 300 张，每人最多参与 1 次，不限中奖次数，活动从 12 月 1 日到 12 月 7 日，圣保罗时间，葡萄牙语。\", \"gameplay\": \"group_buy\", \"region\": \"BR\", \"locales\": [\"pt-BR\"], \"default_locale\": \"pt-BR\", \"time_window\": {\"start\": \"2026-12-01T00:00:00-03:00\", \"end\": \"2026-12-07T23:59:59-03:00\", \"timezone\": \"America/Sao_Paulo\"}, \"limits\": {\"per_user_draws\": 1, \"per_user_wins\": null, \"reset_period\": \"none\"}, \"tiers\": [{\"prize_id\": \"T1_COUPON_100\", \"probability\": 0.05, \"stock_total\": 300, \"reward\": {\"type\": \"coupon\", \"value\": 100, \"currency\": \"BRL\"}, \"i18n\": {\"pt-BR\": {\"name\": \"Cupom de 100 BRL\"}}, \"display\": {\"color\": \"#FFD479\", \"icon\": \"star\"}}], \"gameplay_rules\": {\"group_size\": 3, \"leader_bonus_draws\": 1}, \"assumptions\": [{\"path\": \"limits.reset_period\", \"value\": \"none\", \"reason\": \"需求没有说明次数是否每天重置，按整场活动累计处理\"}, {\"path\": \"tiers[*].probability\", \"value\": \"0.05\", \"reason\": \"需求没有给出各档概率，按档位价值递减配置，未中奖概率为 0.95\"}], \"copy\": {\"pt-BR\": {\"title\": \"BR · Campanha\", \"subtitle\": \"Você tem 1 chance\", \"cta\": \"Criar grupo\", \"rules\": \"1 chance por pessoa. Válido durante toda a campanha. Resultados conforme estoque e probabilidades publicadas.\"}}, \"theme\": {\"style\": \"starry-night\", \"primary\": \"#101a3a\", \"secondary\": \"#ffd479\", \"background\": \"#070b1d\", \"text\": \"#FFFFFF\", \"rtl\": false, \"motifs\": [\"star\", \"sparkle\"], \"font_hint\": \"system-ui\"}, \"no_prize\": {\"i18n\": {\"pt-BR\": {\"text\": \"Não foi desta vez - seu desejo continua a caminho.\"}}}, \"compliance\": {\"show_probabilities\": true, \"terms_url\": \"\"}, \"ai\": {\"generated_by\": \"o4-config-gen 1.0\", \"editable_fields\": [\"tiers\", \"limits\", \"copy\", \"theme\", \"time_window\"]}}"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "output_file": "eval_outputs/G04.json",
+  "output_sha256": "099c5ed33b8642447ce7296b3459a9874029a8833980b2f99749bf79e16f1f70"
+}

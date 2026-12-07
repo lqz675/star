@@ -1,0 +1,111 @@
+{
+  "task_id": "G06",
+  "input_text": "英国站新年倒计时做一个好友助力活动，邀请满 3 个好友助力才能抽一次奖，奖品是 20 英镑券共 400 张，每人整场 1 次机会，活动从 12 月 26 日到 12 月 31 日，英语。",
+  "status": "generated",
+  "config": {
+    "schema_version": "o4-starwish-1.0",
+    "activity_id": "英国_assist_新年倒计时_2026",
+    "source_prompt": "英国站新年倒计时做一个好友助力活动，邀请满 3 个好友助力才能抽一次奖，奖品是 20 英镑券共 400 张，每人整场 1 次机会，活动从 12 月 26 日到 12 月 31 日，英语。",
+    "gameplay": "assist",
+    "region": "GB",
+    "locales": [
+      "en"
+    ],
+    "default_locale": "en",
+    "time_window": {
+      "start": "2026-12-26T00:00:00+00:00",
+      "end": "2026-12-31T23:59:59+00:00",
+      "timezone": "Europe/London"
+    },
+    "limits": {
+      "per_user_draws": 1,
+      "per_user_wins": null,
+      "reset_period": "none"
+    },
+    "tiers": [
+      {
+        "prize_id": "T1_COUPON_20",
+        "probability": 0.05,
+        "stock_total": 400,
+        "reward": {
+          "type": "coupon",
+          "value": 20,
+          "currency": "GBP"
+        },
+        "i18n": {
+          "en": {
+            "name": "20 GBP coupon"
+          }
+        },
+        "display": {
+          "color": "#FFD479",
+          "icon": "star"
+        }
+      }
+    ],
+    "gameplay_rules": {
+      "invite_required": 3
+    },
+    "assumptions": [
+      {
+        "path": "time_window.timezone",
+        "value": "Europe/London",
+        "reason": "需求没有指定城市或时区，采用站点默认时区"
+      },
+      {
+        "path": "limits.per_user_wins",
+        "value": "null",
+        "reason": "需求没有给出中奖次数上限，默认不额外限制"
+      },
+      {
+        "path": "tiers[*].probability",
+        "value": "0.05",
+        "reason": "需求没有给出各档概率，按档位价值递减配置，未中奖概率为 0.95"
+      }
+    ],
+    "copy": {
+      "en": {
+        "title": "GB Store · Friend Assist",
+        "subtitle": "You have 1 chance",
+        "cta": "Invite friends",
+        "rules": "1 chance per user. Valid for the whole campaign. Results are based on published odds and stock."
+      }
+    },
+    "theme": {
+      "style": "starry-night",
+      "primary": "#101a3a",
+      "secondary": "#ffd479",
+      "background": "#070b1d",
+      "text": "#FFFFFF",
+      "rtl": false,
+      "motifs": [
+        "star",
+        "sparkle"
+      ],
+      "font_hint": "system-ui"
+    },
+    "no_prize": {
+      "i18n": {
+        "en": {
+          "text": "Not this time - your wish is still on its way."
+        }
+      }
+    },
+    "compliance": {
+      "show_probabilities": true,
+      "terms_url": ""
+    },
+    "ai": {
+      "generated_by": "o4-config-gen 1.0",
+      "editable_fields": [
+        "tiers",
+        "limits",
+        "copy",
+        "theme",
+        "time_window"
+      ]
+    }
+  },
+  "manual_edits": [],
+  "log_ref": "ai_log/G06.json"
+}

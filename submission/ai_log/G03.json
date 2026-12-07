@@ -1,0 +1,17 @@
+{
+  "task_id": "G03",
+  "input_text": "给美国站做一个黑五刮刮卡，奖品分三档：50 美元券 100 张、10 美元券 500 张、免邮券 2000 张，每人每天刮 2 次，每人最多中 1 次，活动从 11 月 27 日零点到 11 月 30 日结束，纽约时间。",
+  "calls": [
+    {
+      "called_at": "2026-12-08T00:59:37+08:00",
+      "model": "o4-config-gen-1.0 (offline deterministic generator)",
+      "raw_output": "{\"schema_version\": \"o4-starwish-1.0\", \"activity_id\": \"美国_scratch_黑五_2026\", \"source_prompt\": \"给美国站做一个黑五刮刮卡，奖品分三档：50 美元券 100 张、10 美元券 500 张、免邮券 2000 张，每人每天刮 2 次，每人最多中 1 次，活动从 11 月 27 日零点到 11 月 30 日结束，纽约时间。\", \"gameplay\": \"scratch\", \"region\": \"US\", \"locales\": [\"en\"], \"default_locale\": \"en\", \"time_window\": {\"start\": \"2026-11-27T00:00:00-05:00\", \"end\": \"2026-11-30T23:59:59-05:00\", \"timezone\": \"America/New_York\"}, \"limits\": {\"per_user_draws\": 2, \"per_user_wins\": 1, \"reset_period\": \"daily\"}, \"tiers\": [{\"prize_id\": \"T1_COUPON_50\", \"probability\": 0.01, \"stock_total\": 100, \"reward\": {\"type\": \"coupon\", \"value\": 50, \"currency\": \"USD\"}, \"i18n\": {\"en\": {\"name\": \"50 USD coupon\"}}, \"display\": {\"color\": \"#FFD479\", \"icon\": \"star\"}}, {\"prize_id\": \"T2_COUPON_10\", \"probability\": 0.05, \"stock_total\": 500, \"reward\": {\"type\": \"coupon\", \"value\": 10, \"currency\": \"USD\"}, \"i18n\": {\"en\": {\"name\": \"10 USD coupon\"}}, \"display\": {\"color\": \"#8FD3FF\", \"icon\": \"ticket\"}}, {\"prize_id\": \"T3_FREESHIP\", \"probability\": 0.2, \"stock_total\": 2000, \"reward\": {\"type\": \"free_shipping\", \"value\": 1}, \"i18n\": {\"en\": {\"name\": \"Free shipping\"}}, \"display\": {\"color\": \"#B7F7C8\", \"icon\": \"truck\"}}], \"gameplay_rules\": {}, \"assumptions\": [{\"path\": \"tiers[*].probability\", \"value\": \"0.01 / 0.05 / 0.2\", \"reason\": \"需求没有给出各档概率，按档位价值递减配置，未中奖概率为 0.74\"}], \"copy\": {\"en\": {\"title\": \"US Store · Scratch Card\", \"subtitle\": \"You have 2 chances\", \"cta\": \"Scratch\", \"rules\": \"2 chances per user. Resets daily. Results are based on published odds and stock.\"}}, \"theme\": {\"style\": \"starry-night\", \"primary\": \"#101a3a\", \"secondary\": \"#ffd479\", \"background\": \"#070b1d\", \"text\": \"#FFFFFF\", \"rtl\": false, \"motifs\": [\"star\", \"sparkle\"], \"font_hint\": \"system-ui\"}, \"no_prize\": {\"i18n\": {\"en\": {\"text\": \"Not this time - your wish is still on its way.\"}}}, \"compliance\": {\"show_probabilities\": true, \"terms_url\": \"\"}, \"ai\": {\"generated_by\": \"o4-config-gen 1.0\", \"editable_fields\": [\"tiers\", \"limits\", \"copy\", \"theme\", \"time_window\"]}}"
+    }
+  ],
+  "validation": {
+    "passed": true,
+    "errors": []
+  },
+  "output_file": "eval_outputs/G03.json",
+  "output_sha256": "00eb400b6dbba22ffff9db3099109b124ae8be250ac659b7922fab2d5a17dfcd"
+}

@@ -1,0 +1,51 @@
+# 星愿池 Starwish · O4 一键小游戏
+
+大促互动玩法 + 一句话生成活动配置 + 统一发奖服务。星愿池消费者页面、运营工作台与 `POST /api/draw` 发奖接口在同一份 Python 标准库服务里，开箱即跑、无需构建、运行时不联网。
+
+![消费者页](submission/screenshots/CX-E01_home.png)
+
+## 作品组成
+
+| 组成 | 入口 | 说明 |
+|---|---|---|
+| 消费者页面 | `http://127.0.0.1:8000/` | 三步组装星愿符、星愿册、概率/库存公示、星空背景与开场聚拢 |
+| 运营工作台 | `http://127.0.0.1:8000/admin` | 一句话生成、修改、复用、校验、差异、版本、回滚、统计 |
+| 发奖服务 | `POST /api/draw`、`GET /api/stats`、`POST /api/reset` | 单进程多线程 + 全局锁，零超发、统计一致 |
+
+## 快速开始
+
+```bash
+cd submission
+python3 src/server.py --port 8000    # Windows 用 python
+```
+
+打开 <http://127.0.0.1:8000/>，运营工作台在 `/admin`。不需要安装任何依赖。
+
+## 目录
+
+```
+submission/            提交目录（服务、页面、评测输出、证据、视频）
+├─ src/                服务、配置生成器、前端页面与星空引擎
+├─ eval_outputs/       G01–G08、M01–M04、X01–X02 共 14 条评测输出
+├─ ai_log/             与输出一一对应的生成日志
+├─ checkers/           官方 checker 报告
+├─ screenshots/        证据截图
+├─ demo/               演示视频
+└─ THIRD_PARTY_NOTICES.md
+tools/                 官方 checker、submission_check、评测输入
+同步说明.md             打包说明与复验命令
+```
+
+## 验收结果
+
+- 官方 `checker.py`（官方参数、换种子复跑）：通过，错误率 0.000%，P95 20–30 ms；
+- `--audit` 与 `--strict`：通过；
+- `submission_check.py --inputs tools/inputs.json`：0 错误 0 提示。
+
+## 第三方组件
+
+消费者页星空由 MIT 许可的 [starflow](https://github.com/Win-Hao/starflow) 渲染（内置 three.js 与 postprocessing），详见 [submission/THIRD_PARTY_NOTICES.md](submission/THIRD_PARTY_NOTICES.md)。
+
+## 声明
+
+本作品为虚构演示：站点、活动、奖品、用户与品牌均为虚构，不含真实个人信息与密钥。

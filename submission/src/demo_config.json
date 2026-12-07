@@ -1,0 +1,102 @@
+{
+  "schema_version": "o4-starwish-1.0",
+  "activity_id": "starwish_yearend_2026",
+  "source_prompt": "演示活动：星愿池 · 年终大促",
+  "gameplay": "mystery_box",
+  "region": "SG",
+  "locales": ["zh-CN", "en"],
+  "default_locale": "zh-CN",
+  "time_window": {
+    "start": "2026-12-07T00:00:00+08:00",
+    "end": "2026-12-12T23:59:59+08:00",
+    "timezone": "Asia/Singapore"
+  },
+  "limits": {
+    "per_user_draws": 3,
+    "per_user_wins": 2,
+    "reset_period": "daily"
+  },
+  "tiers": [
+    {
+      "prize_id": "T1_COUPON_50",
+      "probability": 0.01,
+      "stock_total": 20,
+      "reward": {"type": "coupon", "value": 50, "currency": "SGD"},
+      "i18n": {
+        "zh-CN": {"name": "50 新元心愿券"},
+        "en": {"name": "SGD 50 wish coupon"}
+      },
+      "display": {"color": "#ffd479", "icon": "star"}
+    },
+    {
+      "prize_id": "T2_COUPON_10",
+      "probability": 0.05,
+      "stock_total": 150,
+      "reward": {"type": "coupon", "value": 10, "currency": "SGD"},
+      "i18n": {
+        "zh-CN": {"name": "10 新元心愿券"},
+        "en": {"name": "SGD 10 wish coupon"}
+      },
+      "display": {"color": "#8fd3ff", "icon": "ticket"}
+    },
+    {
+      "prize_id": "T3_FREESHIP",
+      "probability": 0.2,
+      "stock_total": 800,
+      "reward": {"type": "free_shipping", "value": 1},
+      "i18n": {
+        "zh-CN": {"name": "免邮星光"},
+        "en": {"name": "Free shipping"}
+      },
+      "display": {"color": "#b7f7c8", "icon": "truck"}
+    },
+    {
+      "prize_id": "T4_POINTS_100",
+      "probability": 0.3,
+      "stock_total": 3000,
+      "reward": {"type": "points", "value": 100},
+      "i18n": {
+        "zh-CN": {"name": "100 星光积分"},
+        "en": {"name": "100 wish points"}
+      },
+      "display": {"color": "#ffb4c8", "icon": "coin"}
+    }
+  ],
+  "gameplay_rules": {},
+  "assumptions": [],
+  "copy": {
+    "zh-CN": {
+      "title": "星愿池",
+      "subtitle": "把愿望交给星光，抽一张年终星愿卡",
+      "cta": "投下星愿",
+      "rules": "每人每天 3 次许愿机会，最多中奖 2 次；各档概率与库存实时公示，结果以服务器返回为准。"
+    },
+    "en": {
+      "title": "Starwish Pool",
+      "subtitle": "Send a wish to the stars and draw a year-end wish card",
+      "cta": "Cast a wish",
+      "rules": "3 wishes per user per day, up to 2 wins. Odds and stock are published in real time; results come from the server."
+    }
+  },
+  "theme": {
+    "style": "starry-night",
+    "primary": "#101a3a",
+    "secondary": "#ffd479",
+    "background": "#070b1d",
+    "text": "#f5f7ff",
+    "rtl": false,
+    "motifs": ["star", "sparkle", "ripple"],
+    "font_hint": "system-ui"
+  },
+  "no_prize": {
+    "i18n": {
+      "zh-CN": {"text": "星愿还在路上，明天再来看看"},
+      "en": {"text": "Your wish is still on its way. Come back tomorrow."}
+    }
+  },
+  "compliance": {"show_probabilities": true, "terms_url": ""},
+  "ai": {
+    "generated_by": "o4-config-gen 1.0",
+    "editable_fields": ["tiers", "limits", "copy", "theme", "time_window"]
+  }
+}
