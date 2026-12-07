@@ -182,16 +182,7 @@
   }
 
   function applyPalette() {
-    if (!window.__starflow) return;
-    try {
-      window.__starflow.setSource({ type: "galaxy" }, {
-        starCount: window.innerWidth < 900 ? 2400 : 3800,
-        backgroundRatio: 0.16, palette: PALETTE[state.color] || "gold",
-        size: window.innerWidth < 900 ? 1.75 : 1.9,
-        scatter: 0.041, rotationDepth: 1.4, seed: 0
-      });
-      window.__starflow.setConfig({ center: [0, 0.28], introDuration: 1.6 });
-    } catch (e) { /* keep sky */ }
+    if (window.__starwishPalette) window.__starwishPalette(PALETTE[state.color] || "gold");
   }
 
   /* ---------- render ---------- */
@@ -450,6 +441,18 @@
       "\n" + (state.lang === "en" ? "Daily chances: " : "每日次数：") + lim.per_user_draws);
   }
 
+  function enterGame() {
+    if (document.body.classList.contains("entered")) return;
+    if (window.__starwishEnter) window.__starwishEnter();
+    document.body.classList.remove("intro-mode");
+    document.body.classList.add("entered");
+    var el = document.getElementById("intro");
+    if (el) {
+      el.classList.add("gone");
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 900);
+    }
+  }
+
   function toast(msg) {
     const tr = t();
     const el = document.createElement("div");
@@ -472,6 +475,10 @@
       if (state.result) renderResult(state.last);
     });
     $("adminBtn").addEventListener("click", function () { window.location.href = "/admin"; });
+
+    var startBtn = document.getElementById("startBtn");
+    if (startBtn) startBtn.addEventListener("click", enterGame);
+    if (location.search.indexOf("skip=1") >= 0) setTimeout(enterGame, 60);
     $("rulesBtn").addEventListener("click", showRules);
     window.addEventListener("resize", function () { requestAnimationFrame(layoutAllSegs); });
 
