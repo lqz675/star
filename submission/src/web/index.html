@@ -7,8 +7,6 @@
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<div class="vignette" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
 <div class="wrap">
@@ -32,44 +30,59 @@
   </section>
 
   <section class="stage">
-    <div class="panel glass">
-      <div class="panel-head">
-        <span class="panel-kicker" id="panelKicker">定制星愿符</span>
-        <span class="badge" id="comboBadge">27 种组合</span>
-      </div>
+    <div class="frame glass" id="frame">
+      <canvas id="sky" aria-label="星愿池，可拖动旋转"></canvas>
+      <div class="frame-scrim" aria-hidden="true"></div>
 
-      <div class="seg-group">
-        <div class="seg-label"><span class="idx">01</span><span id="labelWish">选一个愿望</span></div>
-        <div class="seg" role="radiogroup" data-group="wish">
-          <span class="seg-thumb"></span>
-          <button class="seg-item" role="radio" aria-checked="true" data-value="luck" data-glyph="">好运</button>
-          <button class="seg-item" role="radio" aria-checked="false" data-value="wealth" data-glyph="">暴富</button>
-          <button class="seg-item" role="radio" aria-checked="false" data-value="love" data-glyph="">心动</button>
+      <div class="frame-hud">
+        <div class="hud-card">
+          <div class="hud-head">
+            <span class="panel-kicker" id="panelKicker">定制星愿符</span>
+            <span class="badge" id="comboBadge">27 种组合</span>
+          </div>
+
+          <div class="seg-group">
+            <div class="seg-label"><span class="idx">01</span><span id="labelWish">选一个愿望</span></div>
+            <div class="seg" role="radiogroup" data-group="wish">
+              <span class="seg-thumb"></span>
+              <button class="seg-item" role="radio" aria-checked="true" data-value="luck"><span class="sym">✦</span>好运</button>
+              <button class="seg-item" role="radio" aria-checked="false" data-value="wealth"><span class="sym">◈</span>暴富</button>
+              <button class="seg-item" role="radio" aria-checked="false" data-value="love"><span class="sym">❀</span>心动</button>
+            </div>
+          </div>
+
+          <div class="seg-group">
+            <div class="seg-label"><span class="idx">02</span><span id="labelColor">挑一束星光</span></div>
+            <div class="seg" role="radiogroup" data-group="color">
+              <span class="seg-thumb"></span>
+              <button class="seg-item" role="radio" aria-checked="true" data-value="gold"><i class="sw" style="background:#ffd479;color:#ffd479"></i><span class="seg-text">金色</span></button>
+              <button class="seg-item" role="radio" aria-checked="false" data-value="ice"><i class="sw" style="background:#8fd3ff;color:#8fd3ff"></i><span class="seg-text">星蓝</span></button>
+              <button class="seg-item" role="radio" aria-checked="false" data-value="rose"><i class="sw" style="background:#ffb4c8;color:#ffb4c8"></i><span class="seg-text">霞粉</span></button>
+            </div>
+          </div>
+
+          <div class="seg-group">
+            <div class="seg-label"><span class="idx">03</span><span id="labelSymbol">盖一枚星愿符</span></div>
+            <div class="seg" role="radiogroup" data-group="symbol">
+              <span class="seg-thumb"></span>
+              <button class="seg-item" role="radio" aria-checked="true" data-value="star"><i class="sym">✦</i></button>
+              <button class="seg-item" role="radio" aria-checked="false" data-value="moon"><i class="sym">☾</i></button>
+              <button class="seg-item" role="radio" aria-checked="false" data-value="bloom"><i class="sym">❋</i></button>
+            </div>
+          </div>
+
+          <div class="sigil-line" id="sigilLine">本次星愿符 <strong>好运 · 金色 · 星星</strong></div>
         </div>
       </div>
 
-      <div class="seg-group">
-        <div class="seg-label"><span class="idx">02</span><span id="labelColor">挑一束星光</span></div>
-        <div class="seg" role="radiogroup" data-group="color">
-          <span class="seg-thumb"></span>
-          <button class="seg-item" role="radio" aria-checked="true" data-value="gold"><i class="sw" style="background:#ffd479;color:#ffd479"></i></button>
-          <button class="seg-item" role="radio" aria-checked="false" data-value="ice"><i class="sw" style="background:#8fd3ff;color:#8fd3ff"></i></button>
-          <button class="seg-item" role="radio" aria-checked="false" data-value="rose"><i class="sw" style="background:#ffb4c8;color:#ffb4c8"></i></button>
-        </div>
-      </div>
+      <div class="frame-hint" id="frameHint">拖动星池旋转 · 靠近会推开星尘</div>
 
-      <div class="seg-group">
-        <div class="seg-label"><span class="idx">03</span><span id="labelSymbol">盖一枚星愿符</span></div>
-        <div class="seg" role="radiogroup" data-group="symbol">
-          <span class="seg-thumb"></span>
-          <button class="seg-item" role="radio" aria-checked="true" data-value="star"><i class="sym">✦</i></button>
-          <button class="seg-item" role="radio" aria-checked="false" data-value="moon"><i class="sym">☾</i></button>
-          <button class="seg-item" role="radio" aria-checked="false" data-value="bloom"><i class="sym">❋</i></button>
-        </div>
-      </div>
+      <div class="result glass hidden" id="result"></div>
 
-      <div class="sigil-line" id="sigilLine">本次星愿符 <strong>好运 · 金色 · 星星</strong></div>
-      <p class="micro" id="fairNote">愿望、星光与星符只影响星愿卡的样子，不影响中奖概率。</p>
+      <div class="frame-bottom">
+        <button class="cta" id="drawBtn"><span class="star">✦</span><span id="drawLabel">投下星愿</span></button>
+        <p class="frame-note" id="fairNote">愿望、星光与星符只影响星愿卡的样子，不影响中奖概率</p>
+      </div>
     </div>
 
     <aside class="rail">
@@ -92,12 +105,6 @@
       </div>
     </aside>
   </section>
-
-  <div class="cta-dock">
-    <span class="dock-sigil" id="dockSigil">星愿符 · <b>好运 · 金色 · 星星</b></span>
-    <button class="cta" id="drawBtn"><span class="star">✦</span><span id="drawLabel">投下星愿</span></button>
-  </div>
-  <div class="result glass hidden" id="result"></div>
 
   <p class="foot" id="foot">星愿池 · 演示活动，所有奖品与数据均为虚构</p>
 </div>

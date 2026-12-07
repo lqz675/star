@@ -474,6 +474,18 @@
     $("adminBtn").addEventListener("click", function () { window.location.href = "/admin"; });
     $("rulesBtn").addEventListener("click", showRules);
     window.addEventListener("resize", function () { requestAnimationFrame(layoutAllSegs); });
+
+    // interaction hint: fade after the first drag or 7s
+    const hint = document.getElementById("frameHint");
+    if (hint) {
+      const hide = function () { hint.classList.add("gone"); };
+      setTimeout(hide, 7000);
+      const frame = document.getElementById("frame");
+      if (frame) {
+        frame.addEventListener("pointerdown", hide, { once: true });
+        frame.addEventListener("touchstart", hide, { once: true, passive: true });
+      }
+    }
     refreshActivity(false).then(function () { return refreshMe(false); }).then(function () {
       if (state.chance === 0) renderResult(null, "no_chances");
     });

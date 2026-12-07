@@ -14,7 +14,7 @@ if (canvas && detectWebGL()) {
     astra.setSource(
       { type: "galaxy" },
       {
-        starCount: narrow ? 2400 : 3800,
+        starCount: narrow ? 1800 : 3000,
         backgroundRatio: 0.16,
         palette: "gold",
         size: narrow ? 1.7 : 1.85,
@@ -33,7 +33,9 @@ if (canvas && detectWebGL()) {
       ambientColor: "#222a44",
       ambientOpacity: 0.45,
       vignette: 0.9,
-      center: [0, 0.28],
+      center: [0, -0.06],
+      fillX: 0.96,
+      fillY: 1.0,
       quality: narrow ? "lite" : "full"
     });
 
