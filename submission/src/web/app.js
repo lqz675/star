@@ -498,6 +498,43 @@
     renderAll();
     bindSegs();
     if (window.__createStarFX) fx = window.__createStarFX(document.getElementById("frame"));
+
+    // hover: follow glow + slight parallax tilt on the sky canvas
+    (function bindHover() {
+      var frame = document.getElementById("frame");
+      var sky = document.getElementById("sky");
+      if (!frame || !sky) return;
+      var glow = document.createElement("div");
+      glow.className = "hover-glow";
+      frame.appendChild(glow);
+      var raf = 0, gx = 0, gy = 0;
+      frame.addEventListener("pointermove", function (e) {
+        var r = frame.getBoundingClientRect();
+        gx = e.clientX - r.left;
+        gy = e.clientY - r.top;
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          glow.style.opacity = "1";
+          glow.style.transform = "translate(" + gx + "px," + gy + "px) translate(-50%,-50%)";
+          var nx = gx / r.width - 0.5;
+          var ny = gy / r.height - 0.5;
+          sky.style.transform = "perspective(900px) rotateY(" + (nx * 2.2).toFixed(2) +
+            "deg) rotateX(" + (-ny * 2.2).toFixed(2) + "deg) scale(1.02)";
+        });
+      }, { passive: true });
+      frame.addEventListener("pointerleave", function () {
+        glow.style.opacity = "0";
+        sky.style.transform = "none";
+      });
+
+      var hint = document.getElementById("frameHint");
+      if (hint) {
+        var hide = function () { hint.classList.add("gone"); };
+        setTimeout(hide, 12000);
+        frame.addEventListener("pointerdown", hide, { once: true });
+      }
+    })();
     $("drawBtn").addEventListener("click", draw);
     $("langBtn").addEventListener("click", function () {
       state.lang = state.lang === "zh" ? "en" : "zh";
@@ -513,17 +550,7 @@
     $("rulesBtn").addEventListener("click", showRules);
     window.addEventListener("resize", function () { requestAnimationFrame(layoutAllSegs); });
 
-    // interaction hint: fade after the first drag or 7s
-    const hint = document.getElementById("frameHint");
-    if (hint) {
-      const hide = function () { hint.classList.add("gone"); };
-      setTimeout(hide, 7000);
-      const frame = document.getElementById("frame");
-      if (frame) {
-        frame.addEventListener("pointerdown", hide, { once: true });
-        frame.addEventListener("touchstart", hide, { once: true, passive: true });
-      }
-    }
+
     refreshActivity(false).then(function () { return refreshMe(false); }).then(function () {
       if (state.chance === 0) renderResult(null, "no_chances");
     });
