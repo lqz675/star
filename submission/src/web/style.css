@@ -556,3 +556,17 @@ body.entered .wrap{
 .intro-sub{color:#dce5fb;text-shadow:0 1px 16px rgba(4,6,16,.95)}
 .intro-hint{color:rgba(214,226,250,.78);text-shadow:0 1px 12px rgba(4,6,16,.95)}
 .intro .eyebrow{text-shadow:0 1px 14px rgba(4,6,16,.95)}
+
+
+/* ===== v4: wish burst ===== */
+.fx-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.frame.fx-shake .frame-hud,.frame.fx-shake .frame-bottom{animation:fx-shake .34s ease}
+@keyframes fx-shake{
+  0%,100%{transform:none}
+  18%{transform:translate(-2px,1px)}
+  36%{transform:translate(2px,-1px)}
+  54%{transform:translate(-1px,-2px)}
+  72%{transform:translate(1px,1px)}
+}
+.cta.fx-charge{animation:cta-charge .5s cubic-bezier(.2,.9,.25,1.05)}
+@keyframes cta-charge{0%{transform:scale(1)}35%{transform:scale(.94)}70%{transform:scale(1.04)}100%{transform:scale(1)}}

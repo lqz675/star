@@ -75,6 +75,8 @@
     result: null
   };
 
+  var fx = null;
+
   const GLYPH = { star: "✦", moon: "☾", bloom: "❋" };
   const WISH_GLYPH = { luck: "✦", wealth: "◈", love: "❀" };
   const SWATCH = { gold: "#ffd479", ice: "#8fd3ff", rose: "#ffb4c8" };
@@ -320,6 +322,27 @@
   }
 
   /* ---------- draw ---------- */
+  function fireBurst() {
+    var frame = document.getElementById("frame");
+    var btn = document.getElementById("drawBtn");
+    if (!frame || !btn) return;
+    var fr = frame.getBoundingClientRect();
+    var br = btn.getBoundingClientRect();
+    var ox = br.left - fr.left + br.width / 2;
+    var oy = br.top - fr.top + br.height / 2;
+    if (fx) {
+      fx.burst(ox, oy);
+      setTimeout(function () { fx.burst(ox - 74, oy - 46, { scale: 0.36, rings: false }); }, 110);
+      setTimeout(function () { fx.burst(ox + 78, oy - 34, { scale: 0.3, rings: false }); }, 210);
+    } else {
+      burst();
+    }
+    frame.classList.add("fx-shake");
+    btn.classList.add("fx-charge");
+    setTimeout(function () { frame.classList.remove("fx-shake"); }, 380);
+    setTimeout(function () { btn.classList.remove("fx-charge"); }, 520);
+  }
+
   function burst() {
     const btn = $("drawBtn");
     const r = btn.getBoundingClientRect();
@@ -338,39 +361,46 @@
     if (state.chance != null && state.chance <= 0) return;
     state.busy = true;
     renderChance();
-    burst();
+    fireBurst();
     if (window.__starflow) {
-      try { window.__starflow.setConfig({ flowSpeed: 2.4, bloomIntensity: 1.05 }); } catch (e) {}
+      try { window.__starflow.setConfig({ flowSpeed: 3.6, bloomIntensity: 1.38, intensity: 1.6 }); } catch (e) {}
+      setTimeout(function () {
+        try { window.__starflow.setConfig({ flowSpeed: 0.5, bloomIntensity: 0.9, intensity: 1.32 }); } catch (e) {}
+      }, 640);
     }
+
+    var payload = null, failure = null;
     api("/api/draw", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ user_id: state.userId })
     }).then(function (data) {
-      state.chance = data.remaining_chances;
-      const tier = (state.activity.tiers || []).find(function (x) { return x.prize_id === data.prize_id; });
-      state.last = tier || null;
-      recordSigil();
-      renderAlbum();
-      renderResult(tier);
-      refreshActivity(true);
+      payload = data;
     }).catch(function (err) {
-      if (err.status === 429) {
-        state.chance = 0;
-        renderResult(null, "no_chances");
-      } else if (err.status === 403) {
-        renderResult(null, "closed");
-      } else {
-        renderResult(null, "network");
-      }
-      refreshMe(true);
-      refreshActivity(true);
+      failure = err;
     }).then(function () {
-      state.busy = false;
-      renderChance();
-      if (window.__starflow) {
-        setTimeout(function () { try { window.__starflow.setConfig({ flowSpeed: 0.5, bloomIntensity: 0.9 }); } catch (e) {} }, 1200);
-      }
+      // let the burst play before the card lands
+      setTimeout(function () {
+        if (payload) {
+          state.chance = payload.remaining_chances;
+          var tier = (state.activity.tiers || []).find(function (x) { return x.prize_id === payload.prize_id; });
+          state.last = tier || null;
+          recordSigil();
+          renderAlbum();
+          renderResult(tier);
+          refreshActivity(true);
+        } else if (failure && failure.status === 429) {
+          state.chance = 0;
+          renderResult(null, "no_chances");
+        } else if (failure && failure.status === 403) {
+          renderResult(null, "closed");
+        } else {
+          renderResult(null, "network");
+        }
+        state.busy = false;
+        renderChance();
+        if (!payload) { refreshMe(true); refreshActivity(true); }
+      }, location.search.indexOf("fx=hold") >= 0 ? 8000 : 900);
     });
   }
 
@@ -467,6 +497,7 @@
     if (state.lang !== "en") state.lang = "zh";
     renderAll();
     bindSegs();
+    if (window.__createStarFX) fx = window.__createStarFX(document.getElementById("frame"));
     $("drawBtn").addEventListener("click", draw);
     $("langBtn").addEventListener("click", function () {
       state.lang = state.lang === "zh" ? "en" : "zh";
