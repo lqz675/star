@@ -2,7 +2,7 @@
 
 大促互动玩法 + 一句话生成活动配置 + 统一发奖服务。星愿池消费者页面、运营工作台与 `POST /api/draw` 发奖接口在同一份 Python 标准库服务里，开箱即跑、无需构建、运行时不联网。
 
-![消费者页](submission/screenshots/CX-E01_home.png)
+![消费者页](docs/hero.png)
 
 ## 作品组成
 
