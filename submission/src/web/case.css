@@ -1,0 +1,61 @@
+/* 星愿失窃案 · 案发现场（独立样式，不影响星愿池主流程） */
+.case-entry{margin-top:14px}
+
+section.screen-case{
+  padding:0 20px 16px;
+  background:radial-gradient(120% 90% at 50% 0%,#101a38 0%,#05070f 62%,#02030a 100%);
+}
+.case-top{display:flex;align-items:center;gap:14px;padding:16px 4px 10px}
+.case-top .me-title{margin-right:auto}
+
+.case-stage{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#caseCanvas{
+  width:100%;max-width:960px;aspect-ratio:16/9;max-height:100%;
+  border-radius:var(--r-md);border:1px solid var(--line);
+  background:#070b18;cursor:default;touch-action:manipulation;
+}
+#caseCanvas.hot{cursor:pointer}
+.case-brief{max-width:960px;margin:10px 0 0;color:var(--ink-3);font-size:13px;line-height:1.6;text-align:center}
+
+.case-panel{
+  position:absolute;right:28px;bottom:28px;width:min(340px,calc(100% - 56px));
+  padding:16px 18px;border-radius:var(--r-md);z-index:3;
+  max-height:46%;overflow:auto;
+}
+.case-panel h3{margin:0 0 6px;font-size:15px;color:var(--gold)}
+.case-panel p{margin:0 0 8px;color:var(--ink-2);font-size:13px;line-height:1.65}
+.case-log{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.case-log li{font-size:12px;color:var(--ink-3);padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.case-log li.key{color:var(--gold);border-color:rgba(255,212,121,.35)}
+.case-accuse[hidden]{display:none}
+.case-accuse p{color:var(--ink-1);margin-top:10px}
+.case-suspects{display:flex;gap:8px;flex-wrap:wrap}
+.case-suspects .pill-btn{flex:1;min-width:84px}
+.case-result{margin-top:10px}
+.case-result .pill-btn{width:100%}
+
+@media (max-width:760px){
+  .case-panel{position:static;width:auto;max-height:none;margin-top:10px}
+  section.screen-case{overflow:auto}
+  .case-stage{flex:none}
+}
+
+/* 霓虹断线（FPS 小游戏）屏 */
+section.screen-breach{
+  padding:0 20px 16px;
+  background:radial-gradient(120% 90% at 50% 0%,#101a38 0%,#05070f 62%,#02030a 100%);
+}
+.breach-stage{flex:1;min-height:0;display:flex}
+#breachFrame{
+  flex:1;width:100%;border:1px solid var(--line);border-radius:var(--r-md);background:#000;
+}
+
+/* 心愿树屏：手机竖屏应用，居中显示 */
+section.screen-tree{
+  padding:0 20px 16px;
+  background:radial-gradient(120% 90% at 50% 0%,#101a38 0%,#05070f 62%,#02030a 100%);
+}
+.tree-stage{flex:1;min-height:0;display:flex;justify-content:center}
+#treeFrame{
+  width:min(100%,520px);height:100%;border:1px solid var(--line);border-radius:var(--r-md);background:#0a0f22;
+}

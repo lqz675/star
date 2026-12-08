@@ -13,9 +13,17 @@ Windows 上把 `python3` 换成 `python`。Python 端只需要 3.9+ 标准库；
 - 消费者页面：http://127.0.0.1:8000/
 - 运营工作台：http://127.0.0.1:8000/admin
 - 健康检查：http://127.0.0.1:8000/api/health
+- 星愿闯关（FPS 小游戏）：开场页入口，通关后领取一次许愿机会，并累计「星愿碎片」（个人页，满 100 解锁「碎片星海」徽章）\n- 心愿树：许愿屏入口，每次许愿自动挂一张吊牌（localStorage，不经服务端）\n- 页面小精灵「星灵」：右下角悬浮，可拖动；许愿 / 闯关 / 挂吊牌涨经验，用星愿碎片投喂，五阶段进化（状态存 localStorage，不经服务端）
 - 默认活动配置：`src/demo_config.json`
 - 统一接口：`POST /api/draw`、`GET /api/stats`、`POST /api/reset`
 - 可选 reset 令牌：设置环境变量 `O4_RESET_TOKEN` 后，`/api/reset` 需要请求头 `X-Reset-Token`
+
+## 小游戏与心愿树（前端扩展）
+
+- web/breach.html、web/breach.js：射击关卡，同源 iframe 嵌入；通关只是前端体验门槛，抽奖次数仍由服务端每日上限控制。
+- web/wishtree.html、web/tree.js：心愿树，与抽奖结果通过 localStorage 联动。
+- 这些只是新增静态文件，不改动 /api/draw、/api/stats、/api/reset 的行为。
+- 来源与许可见 THIRD_PARTY_NOTICES.md 第 5、6 节。
 
 ## checker 之后
 

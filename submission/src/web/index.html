@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>星愿池 · Starwish Pool</title>
 <link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/case.css">
+<link rel="stylesheet" href="/static/sprite.css">
 </head>
 <body class="screen-intro">
 <div class="grain" aria-hidden="true"></div>
@@ -18,6 +20,8 @@
     <h1 class="intro-title">星愿池</h1>
     <p class="intro-sub">把愿望交给星光，抽一张年终星愿卡</p>
     <span class="cta-shell"><button class="cta cta--start" id="startBtn"><span class="star">✦</span><span>开始许愿</span></button></span>
+    <button class="pill-btn case-entry" id="caseEntry">🔍 星愿失窃案 · 破案赢许愿机会</button>
+    <button class="pill-btn case-entry" id="breachEntry">🎯 星愿闯关 · 射击赢许愿机会</button>
     <p class="intro-hint">移动鼠标，星尘会为你让路</p>
   </div>
   <p class="intro-foot">演示活动 · 所有奖品与数据均为虚构</p>
@@ -31,7 +35,7 @@
   <header class="nav wish-nav">
     <div class="brand"><span class="mark">✦</span><span id="brand">星愿池</span></div>
     <div class="nav-actions">
-      <button class="pill-btn" id="treeBtn">心愿树</button>
+      <button class="pill-btn" id="treeBtn">🌲 心愿树</button>
       <button class="pill-btn" id="rulesBtn">概率公示</button>
       <span class="chip chip--gold"><i class="dot dot--pulse"></i><span id="chanceText">今日剩余 3 次</span></span>
       <button class="avatar" id="avatarBtn" aria-label="我的星愿">
@@ -116,6 +120,7 @@
       <div class="me-stat"><span>累计许愿</span><b id="statTotal">0</b></div>
       <div class="me-stat"><span>累计中奖</span><b id="statWins">0</b></div>
       <div class="me-stat"><span>连续点亮</span><b id="statStreak">1</b></div>
+      <div class="me-stat"><span>星愿碎片</span><b id="statFrag">✦ 0</b></div>
       <div class="me-stat"><span>星愿册</span><b id="statAlbum">0 / 3</b></div>
       <p class="me-note" id="meNote">每集齐 3 种星愿符，解锁「星河卡」；连续 3 天点亮「长明灯」。</p>
     </div>
@@ -133,6 +138,7 @@
       <div class="album-badges">
         <span class="album-badge" id="badgeGalaxy">星河卡</span>
         <span class="album-badge" id="badgeEver">长明灯</span>
+        <span class="album-badge" id="badgeFrag" title="累计 100 星愿碎片解锁">碎片星海</span>
       </div>
     </div>
 
@@ -143,31 +149,44 @@
   </div>
 </section>
 
-<!-- 心愿树 -->
-<div class="tree-modal hidden" id="treeModal" role="dialog" aria-modal="true" aria-label="心愿树">
-  <div class="tree-card glass">
-    <button class="card-close tree-close" id="treeClose" aria-label="收起">×</button>
-    <p class="pick-kicker">WISH TREE</p>
-    <h3>心愿树</h3>
-    <p class="tree-sub">每次许愿，都会在树上挂一张吊牌</p>
-    <div class="tree-stage">
-      <div class="tree-glow"></div>
-      <div class="tree-star">✦</div>
-      <div class="tree-body">
-        <span class="tree-tier t1"></span>
-        <span class="tree-tier t2"></span>
-        <span class="tree-tier t3"></span>
-        <span class="tree-tier t4"></span>
-        <span class="tree-trunk"></span>
-        <span class="tree-dot d1"></span><span class="tree-dot d2"></span><span class="tree-dot d3"></span>
-        <span class="tree-dot d4"></span><span class="tree-dot d5"></span><span class="tree-dot d6"></span>
-        <span class="tree-dot d7"></span><span class="tree-dot d8"></span>
-        <span class="tree-orn o1">✦</span><span class="tree-orn o2">❄</span><span class="tree-orn o3">◉</span>
-        <span class="tree-gift g1"></span><span class="tree-gift g2"></span><span class="tree-gift g3"></span>
-      </div>
-      <div class="tree-tags" id="treeTags"></div>
+<!-- ============ 4. 星愿失窃案（案发现场） ============ -->
+<section class="screen screen-case" id="screenCase" aria-label="星愿失窃案">
+  <header class="case-top">
+    <div class="me-title"><span class="mark">🔍</span>星愿失窃案</div>
+    <span class="chip chip--gold"><span id="caseProgress">线索 0 / 3</span></span>
+    <button class="pill-btn" id="caseBack">返回</button>
+  </header>
+  <div class="case-stage">
+    <canvas id="caseCanvas" aria-label="案发现场，点击物件和人物查看线索"></canvas>
+    <p class="case-brief" id="caseBrief">昨夜 21:40，星愿阁里最亮的那只「星愿瓶」不翼而飞。点击房间里的物件和人物，找齐 3 条关键线索，再指认窃贼。</p>
+  </div>
+  <aside class="case-panel glass" id="casePanel">
+    <h3 id="caseTitle">点击场景开始搜证</h3>
+    <p id="caseText">鼠标悬停会高亮可调查的对象。</p>
+    <ul class="case-log" id="caseLog"></ul>
+    <div class="case-accuse" id="caseAccuse" hidden>
+      <p>线索已集齐，谁是窃贼？</p>
+      <div class="case-suspects" id="caseSuspects"></div>
     </div>
-    <p class="tree-foot"><span id="treeCount">已挂 0 张</span><span class="tree-tip">点击空白处收起</span></p>
+  </aside>
+</section>
+
+<!-- ============ 5. 星愿闯关（FPS 小游戏） ============ -->
+<section class="screen screen-breach" id="screenBreach" aria-label="星愿闯关">
+  <header class="case-top">
+    <div class="me-title"><span class="mark">🎯</span>星愿闯关 · 大促射击关卡</div>
+    <span class="chip chip--gold"><span id="breachStatus">点亮 3 座促销塔并撤离</span></span>
+    <button class="pill-btn" id="breachClaim" hidden>✦ 领取许愿机会</button>
+    <button class="pill-btn" id="breachBack">返回</button>
+  </header>
+  <div class="breach-stage"><iframe id="breachFrame" title="星愿闯关" allow="autoplay; fullscreen" referrerpolicy="same-origin"></iframe></div>
+</section>
+
+<!-- ============ 6. 心愿树（卡片弹窗） ============ -->
+<div class="tree-modal hidden" id="treeModal" role="dialog" aria-modal="true" aria-label="心愿树">
+  <div class="tree-frame-card">
+    <button class="tree-frame-close" id="treeClose" aria-label="收起">×</button>
+    <iframe id="treeFrame" title="心愿树" allow="autoplay; fullscreen" referrerpolicy="same-origin"></iframe>
   </div>
 </div>
 
@@ -189,6 +208,10 @@
 <script src="/static/fx.js"></script>
 <script src="/static/galaxy.js"></script>
 <script src="/static/app.js"></script>
+<script src="/static/case.js"></script>
+<script src="/static/breach.js"></script>
+<script src="/static/tree.js"></script>
+<script src="/static/sprite.js"></script>
 <script type="module" src="/static/sky.js"></script>
 </body>
 </html>

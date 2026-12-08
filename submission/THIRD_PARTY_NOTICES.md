@@ -55,3 +55,27 @@ MIT License — see https://github.com/mrdoob/three.js/blob/dev/LICENSE
 - 页面字体为系统字体栈（system-ui / PingFang SC / Microsoft YaHei），不随包分发字体文件。
 - 图标为字符符号（✦ ◈ ❀ ☾ ❋）与 CSS/Canvas 绘制，无第三方图标库。
 - 许愿页的银河贴图为程序化生成，不含任何第三方图片素材。
+
+
+
+## 5. 星愿闯关（NEON BREACH · 晴空断线 改编）
+
+- 项目：https://SHBT2025.github.io/weilaifpsm4/ （README 注明由 MiniMax M4 在 MiniMax Code 中生成；其灵感来自 Saltline）
+- 文件：`src/web/breach.html`（单文件，内联 three.js r128 与后处理管线，无外部素材、无联网）
+- 内联组件：three.js r128（MIT）
+- 改动：把文案与剧情改编为大促玩法（点亮促销塔、抢购机器人、发货平台）；敌人加挂礼盒丝带与「5折」价签；撤离成功时向外层页面 `postMessage` 评级与星愿碎片数
+- 入口：开场页「星愿闯关」按钮
+
+## 6. 心愿树（Wish Tree）
+
+- 项目：https://github.com/dsjsunu-labs/wish-tree
+- 文件：`src/web/wishtree.html`（单文件，无外部依赖、无联网），许可证全文见 `src/web/wishtree.LICENSE.txt`
+- 许可：MIT（Copyright (c) 2026 dsjsunu）
+- 改动：未修改其源码；外层 `src/web/tree.js` 通过共用的 localStorage 键 `wish-tree-wishes-v1` 在每次抽奖后追加一张吊牌
+- 入口：许愿屏「心愿树」按钮
+
+## 7. 页面小精灵「星灵」（参考 FabricPet）
+
+- 项目：FabricPet（MIT，Copyright (c) 2026 FabricPet Contributors）
+- 关系：仅借鉴其玩法设定（蛋→幼崽→少年→成年→长者五阶段进化、饥饿与心情、点击互动、表情符号形象）；**未复制其源码**，`src/web/sprite.js` / `sprite.css` 为纯 DOM + CSS 的自研实现，不含 Nostr、比特币钱包、RP1 等功能，运行时不联网
+- 入口：消费者页右下角悬浮小精灵

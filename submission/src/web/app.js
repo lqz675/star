@@ -75,12 +75,28 @@
     state.screen = name;
     document.body.className = document.body.className
       .replace(/\bscreen-\w+\b/g, "").trim() + " screen-" + name;
-    ["Intro", "Wish", "Me"].forEach(function (n) {
+    ["Intro", "Wish", "Me", "Case", "Breach", "Tree"].forEach(function (n) {
       var el = $("screen" + n);
       if (el) el.classList.toggle("active", n.toLowerCase() === name);
     });
-    if (window.__galaxy) window.__galaxy.setActive(name !== "me");
+    if (window.__galaxy) window.__galaxy.setActive(name === "wish" || name === "intro");
   }
+  // 供「星愿失窃案」模块使用：切屏与发起抽奖（抽奖仍走 /api/draw，次数由服务端限制）
+  window.__starwishApp = {
+    showScreen: showScreen,
+    draw: function () { return draw(); },
+    addFragments: function (n) {
+      n = Math.max(0, Math.min(500, n | 0));
+      var cur = parseInt(localStorage.getItem("o4_fragments") || "0", 10) || 0;
+      try { localStorage.setItem("o4_fragments", String(cur + n)); } catch (e) {}
+      renderMe();
+    },
+    enterWish: function () {
+      if (window.__starwishEnter) window.__starwishEnter();
+      showScreen("wish");
+      setTimeout(layoutAll, 60);
+    }
+  };
 
   /* ---------- segs ---------- */
   function layoutSeg(seg) {
@@ -333,6 +349,11 @@
       sigil: NAMES[state.wish] + " · " + NAMES[state.color] + " · " + NAMES[state.symbol]
     });
     saveHistory();
+    if (window.__sprite) window.__sprite.gain(tier ? 20 : 10, "许愿");
+    if (window.__wishTree) {
+      var pn = tier ? prizeName(tier) : "星光在路上";
+      window.__wishTree.hang(NAMES[state.wish] + "星愿 · " + pn);
+    }
   }
 
   function prizeName(tier) {
@@ -346,37 +367,6 @@
     if (r.type === "points") return r.value + " 积分";
     if (r.type === "product") return r.value + " 元购";
     return "小礼品";
-  }
-
-  /* ---------- wish tree ---------- */
-  var TAG_POS = [
-    { left: "1%", top: "16%" }, { right: "1%", top: "22%" },
-    { left: "3%", top: "38%" }, { right: "0%", top: "44%" },
-    { left: "5%", top: "60%" }, { right: "3%", top: "64%" },
-    { left: "8%", top: "78%" }, { right: "6%", top: "82%" }
-  ];
-
-  function openTree() {
-    var modal = $("treeModal"), box = $("treeTags"), count = $("treeCount");
-    if (!modal || !box) return;
-    var items = state.history.slice(-8).reverse();
-    box.innerHTML = items.length
-      ? items.map(function (h, i) {
-          var p = TAG_POS[i % TAG_POS.length];
-          var pos = p.left != null ? "left:" + p.left : "right:" + p.right;
-          var d = h.d.split("-");
-          var dot = h.win ? "#ffd479" : "#7f8aa8";
-          return '<span class="tree-tag" style="' + pos + ";top:" + p.top + ";--dot:" + dot +
-            '"><b>' + h.name + '</b><small>' + d[1] + "/" + d[2] + "</small></span>";
-        }).join("")
-      : '<p class="tree-empty">还没有吊牌，先去许一个愿吧</p>';
-    if (count) count.textContent = "已挂 " + state.history.length + " 张";
-    modal.classList.remove("hidden");
-  }
-
-  function closeTree() {
-    var m = $("treeModal");
-    if (m) m.classList.add("hidden");
   }
 
   /* ---------- wish rail ---------- */
@@ -445,6 +435,9 @@
     $("statTotal").textContent = String(state.history.length);
     $("statWins").textContent = String(state.history.filter(function (h) { return h.win; }).length);
     $("statStreak").textContent = String(state.album.streak);
+    var frag = parseInt(localStorage.getItem("o4_fragments") || "0", 10) || 0;
+    if ($("statFrag")) $("statFrag").textContent = "✦ " + frag;
+    if ($("badgeFrag")) { $("badgeFrag").classList.toggle("on", frag >= 100); $("badgeFrag").textContent = frag >= 100 ? "碎片星海" : "碎片星海 " + frag + "/100"; }
     var uniq = Array.from(new Set(state.album.sigils));
     $("statAlbum").textContent = Math.min(3, uniq.length) + " / 3";
 
@@ -612,12 +605,6 @@
     var start = $("startBtn");
     if (start) start.addEventListener("click", enterGame);
     if (location.search.indexOf("skip=1") >= 0) setTimeout(enterGame, 80);
-
-    var treeBtn = $("treeBtn"), treeModal = $("treeModal"), treeClose = $("treeClose");
-    if (treeBtn) treeBtn.addEventListener("click", openTree);
-    if (treeClose) treeClose.addEventListener("click", closeTree);
-    if (treeModal) treeModal.addEventListener("click", function (e) { if (e.target === treeModal) closeTree(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeTree(); });
 
     var rulesBtn = $("rulesBtn");
     if (rulesBtn) rulesBtn.addEventListener("click", showRules);
