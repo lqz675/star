@@ -258,7 +258,7 @@
     function drawCore() {
       var pulse = 1 + Math.sin(t * 1.7) * 0.035 + (spin - 1) * 0.018;
       var cs = R * 0.64 * pulse;
-      ctx.globalAlpha = mode === "bang" ? 0.2 : 0.95;
+      ctx.globalAlpha = mode === "bang" ? 0.2 : 1;
       ctx.drawImage(coreSprite, W / 2 - cs / 2, H / 2 - cs / 2, cs, cs);
       ctx.globalAlpha = 1;
       ctx.beginPath();

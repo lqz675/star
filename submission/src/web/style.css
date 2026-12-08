@@ -857,3 +857,57 @@ section.screen-me > *{position:relative;z-index:1}
   .cta-shell{animation:none}
   .cta::after{display:none}
 }
+
+
+/* ===== v9: card-style wish screen (restored) ===== */
+section.screen-wish{padding:0;display:none}
+section.screen-wish.active{display:block}
+.wish-page{
+  height:100%;width:100%;max-width:1340px;margin:0 auto;padding:0 24px 8px;
+  display:flex;flex-direction:column;
+}
+.wish-page .nav{position:static;margin:10px 0 0;flex:none;height:56px;z-index:5}
+.wish-page .hero{padding:8px 8px 0;flex:none}
+.wish-page .hero h1{font-size:clamp(30px,3.3vw,44px);margin:2px 0 4px}
+.wish-page .hero .sub{font-size:12.5px}
+.wish-page .hero-chips{margin-top:8px;gap:8px}
+.wish-page .hero-prize{margin-top:7px;font-size:10.5px}
+.wish-page .stage{flex:1;min-height:0;margin-top:10px;gap:14px;align-items:stretch}
+.wish-page .frame{height:auto;min-height:0}
+.wish-page .rail{display:flex;flex-direction:column;gap:12px;min-height:0;justify-content:flex-start}
+.wish-page .rail .card{flex:0 0 auto}
+.wish-page .rail .card{flex:0 0 auto}
+.wish-page .foot{flex:none;margin:8px 0 0;font-size:10px;color:var(--ink-3);text-align:center}
+.wish-page .frame-bottom{bottom:16px;gap:6px}
+.wish-page .frame-bottom .frame-note{display:none}
+.wish-page .frame-hint{font-size:10px}
+
+@media (max-width:1000px){
+  section.screen-wish{overflow-y:auto}
+  .wish-page{height:auto;min-height:100%;max-width:none;padding:0 14px 14px}
+  .wish-page .stage{display:flex;flex-direction:column;gap:12px}
+  .wish-page .frame{height:420px;flex:none}
+  .wish-page .rail{display:grid;gap:10px}
+  .wish-page .hero h1{font-size:34px}
+  .wish-page .hero-chips{flex-wrap:wrap}
+  .wish-page .hero-prize{font-size:10px}
+  .hud-card{width:auto;max-width:none}
+}
+
+
+/* v9.1: mobile frame must beat the earlier height:auto rule */
+@media (max-width:1000px){
+  section.screen-wish .wish-page .frame{height:420px;min-height:420px;flex:none}
+  section.screen-wish .wish-page .frame .hud-card{width:auto}
+  section.screen-wish .wish-page .frame-bottom .frame-note{display:none}
+}
+
+
+/* v9.2: compact HUD on phones */
+@media (max-width:1000px){
+  .wish-page .hud-card{padding:10px 12px;gap:8px;width:auto}
+  .wish-page .hud-card .seg-label{font-size:10px;white-space:nowrap}
+  .wish-page .hud-card .seg-item{font-size:11px;padding:0 7px;min-width:0}
+  .wish-page .hud-head .badge{font-size:9px;padding:2px 7px}
+  .wish-page .hud-card .sigil-line{font-size:10px}
+}

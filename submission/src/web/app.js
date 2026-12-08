@@ -310,6 +310,64 @@
     return "小礼品";
   }
 
+  /* ---------- wish rail ---------- */
+  function railPrizeColor(i) {
+    return ["#ffd479", "#8fd3ff", "#9be2b0", "#ffb4c8"][i % 4];
+  }
+
+  function renderRail() {
+    var a = state.activity;
+    if (!a) return;
+    var tiers = a.tiers || [];
+    var list = $("prizeList");
+    if (list) {
+      list.innerHTML = tiers.map(function (t, i) {
+        var odds = Math.round((Number(t.probability) || 0) * 1000) / 10;
+        var left = t.stock_left == null ? t.stock_total : t.stock_left;
+        var c = railPrizeColor(i);
+        return '<div class="prize-row"><span class="prize-dot" style="color:' + c + ';background:' + c + '"></span>' +
+          '<div><p class="prize-name">' + prizeName(t) + '</p><p class="prize-sub">剩 ' + left + ' 份</p></div>' +
+          '<div class="prize-right"><span class="prize-odds">' + odds + "%</span></div></div>";
+      }).join("");
+    }
+    var sum = tiers.reduce(function (x, t) { return x + (Number(t.probability) || 0); }, 0);
+    if ($("noPrizeOdds")) $("noPrizeOdds").textContent = Math.round(Math.max(0, 1 - sum) * 100) + "%";
+    var lim = (a.limits && a.limits.per_user_draws) || 3;
+    if ($("heroPrize")) $("heroPrize").textContent = "本期最高奖：" + (tiers[0] ? prizeName(tiers[0]) : "—") + " · 每天 " + lim + " 次机会";
+    if ($("statusText")) $("statusText").textContent = a.status === "open" ? "活动进行中 · 库存与概率实时公示" : "活动不在开放时间";
+
+    var uniq = Array.from(new Set(state.album.sigils));
+    if ($("railAlbumCount")) $("railAlbumCount").textContent = Math.min(3, uniq.length) + "/3";
+    if ($("railAlbumSlots")) {
+      $("railAlbumSlots").innerHTML = [0, 1, 2].map(function (i) {
+        var sym = uniq[i] ? uniq[i].split("|")[2] : null;
+        return '<div class="slot ' + (sym ? "filled" : "") + '">' + (sym ? GL[sym] : "·") + "</div>";
+      }).join("");
+    }
+    if ($("railStreak")) $("railStreak").textContent = "连续 " + state.album.streak + " 天";
+
+    if ($("railCal")) {
+      var start = new Date(a.time_window.start), end = new Date(a.time_window.end);
+      var days = [], cur = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      var lastD = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+      while (cur <= lastD && days.length < 12) {
+        days.push({
+          d: new Date(cur),
+          label: (cur.getMonth() + 1) + "/" + cur.getDate(),
+          key: dayKey(cur)
+        });
+        cur.setDate(cur.getDate() + 1);
+      }
+      $("railCalRange").textContent = (start.getMonth() + 1) + "/" + start.getDate() + "–" + (end.getMonth() + 1) + "/" + end.getDate();
+      $("railCal").innerHTML = days.map(function (x) {
+        var done = state.album.days.indexOf(x.key) >= 0;
+        var today = x.key === dayKey();
+        return '<div class="cal-node ' + (done ? "done" : "") + (today ? " today" : "") +
+          '"><span class="cal-ring">' + (today ? "★" : done ? "✦" : "·") + "</span><span>" + x.label + "</span></div>";
+      }).join("");
+    }
+  }
+
   /* ---------- me ---------- */
   function renderMe() {
     var today = dayKey();
@@ -336,6 +394,7 @@
 
     renderCalendar();
     renderRecent();
+    renderRail();
   }
 
   function renderCalendar() {
@@ -392,6 +451,7 @@
     return api("/api/activity").then(function (a) {
       state.activity = a;
       renderChance();
+      renderRail();
       return a;
     }).catch(function () {});
   }
@@ -467,6 +527,8 @@
     var drawBtn = $("drawBtn");
     if (drawBtn) drawBtn.addEventListener("click", draw);
 
+    var admin = $("adminBtn");
+    if (admin) admin.addEventListener("click", function () { window.location.href = "/admin"; });
     var avatar = $("avatarBtn");
     if (avatar) avatar.addEventListener("click", openMe);
     var close = $("meClose");
