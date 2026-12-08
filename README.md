@@ -16,6 +16,10 @@
 | ![结果](docs/screen-result.png) | ![个人](docs/screen-me.png) |
 | 点击空白收起，卡片化为流星飞入右上角 | 星愿日历、星愿册解锁与最近星愿，整屏不滚动 |
 
+许愿时星系先加速，再整体爆散：
+
+![星辰爆散](docs/screen-bang.png)
+
 主按钮采用 AI Studio 风格的沿边流光（`@property` + 圆锥渐变，双彗尾 + 悬停加速）：
 
 ![边缘流光](docs/cta-edge.png)
@@ -62,7 +66,7 @@ tools/                 官方 checker、submission_check、评测输入
 
 ## 第三方组件
 
-消费者页星空由 MIT 许可的 [starflow](https://github.com/Win-Hao/starflow) 渲染（内置 three.js 与 postprocessing），详见 [submission/THIRD_PARTY_NOTICES.md](submission/THIRD_PARTY_NOTICES.md)。
+消费者页的星系与爆炸效果为自研 Canvas 2D 引擎（`submission/src/web/galaxy.js`），无第三方运行时依赖，详见 [submission/THIRD_PARTY_NOTICES.md](submission/THIRD_PARTY_NOTICES.md)。
 
 ## 声明
 

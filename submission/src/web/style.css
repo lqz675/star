@@ -681,7 +681,7 @@ section.screen-me{padding:0 20px 16px;background:radial-gradient(120% 90% at 50%
 
 /* result modal */
 .result-modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;
-  background:rgba(3,5,12,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+  background:rgba(3,5,12,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);cursor:pointer}
 .result-modal.hidden{display:none}
 .result-card{width:min(420px,calc(100vw - 40px));padding:24px;border-radius:24px;cursor:default;
   animation:result-in .48s var(--ease-spring) both}

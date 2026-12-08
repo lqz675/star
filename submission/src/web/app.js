@@ -182,6 +182,7 @@
     if (modalMode === "rules") { modal.classList.add("hidden"); return; }
     var from = card.getBoundingClientRect();
     modal.classList.add("hidden");
+    setTimeout(function () { if (window.__galaxy) window.__galaxy.reform(); }, 500);
     flyMeteor(from.left + from.width / 2, from.top + from.height / 2);
   }
 
@@ -241,6 +242,10 @@
     var b = btn.getBoundingClientRect();
     var x = b.left + b.width / 2, y = b.top + b.height / 2;
     playBoom(x, y);
+    if (window.__galaxy) {
+      window.__galaxy.spinUp();
+      setTimeout(function () { if (window.__galaxy) window.__galaxy.bang(); }, 520);
+    }
 
     var payload = null, failure = null;
     api("/api/draw", {
@@ -269,7 +274,7 @@
           state.busy = false;
           renderChance();
           if (!payload) { refreshMe(); }
-        }, 880);
+        }, location.search.indexOf("fx=hold") >= 0 ? 8000 : 1300);
       });
   }
 
@@ -441,17 +446,21 @@
     }
   }
 
+  function enterGame() {
+    if (state.screen === "wish" || state.screen === "me") return;
+    if (window.__starwishEnter) window.__starwishEnter();
+    showScreen("wish");
+    setTimeout(layoutAll, 60);
+  }
+
   function boot() {
     renderSigil();
     bindSegs();
     layoutAll();
 
     var start = $("startBtn");
-    if (start) start.addEventListener("click", function () {
-      if (window.__starwishEnter) window.__starwishEnter();
-      showScreen("wish");
-      setTimeout(layoutAll, 50);
-    });
+    if (start) start.addEventListener("click", enterGame);
+    if (location.search.indexOf("skip=1") >= 0) setTimeout(enterGame, 80);
 
     var rulesBtn = $("rulesBtn");
     if (rulesBtn) rulesBtn.addEventListener("click", showRules);
