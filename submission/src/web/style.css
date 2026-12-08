@@ -520,7 +520,7 @@ body.entered .wrap{
 .intro-scrim{
   position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
-    radial-gradient(58% 48% at 50% 44%,rgba(3,6,14,.5) 0%,rgba(3,6,14,.16) 58%,rgba(3,6,14,.78) 100%),
+    radial-gradient(58% 48% at 50% 44%,rgba(3,6,14,.32) 0%,rgba(3,6,14,.1) 58%,rgba(3,6,14,.72) 100%),
     linear-gradient(180deg,rgba(3,5,12,.7) 0%,transparent 26%,transparent 74%,rgba(3,5,12,.8) 100%);
 }
 .intro-content{
@@ -551,7 +551,7 @@ body.entered .wrap{
 .intro-content::before{
   content:"";position:absolute;z-index:-1;left:50%;top:50%;transform:translate(-50%,-50%);
   width:min(820px,94vw);height:min(460px,62vh);pointer-events:none;
-  background:radial-gradient(closest-side,rgba(4,6,16,.86),rgba(4,6,16,.52) 58%,rgba(4,6,16,0) 100%);
+  background:radial-gradient(closest-side,rgba(4,6,16,.4),rgba(4,6,16,.18) 58%,rgba(4,6,16,0) 100%);
   filter:blur(14px);
 }
 .intro-sub{color:#dce5fb;text-shadow:0 1px 16px rgba(4,6,16,.95)}

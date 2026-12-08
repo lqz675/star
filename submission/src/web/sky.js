@@ -13,7 +13,7 @@ if (canvas && window.__createGalaxy) {
       starCount: small ? 1700 : 3000,
       reduceMotion: reduce
     });
-    galaxy.setView({ flatten: 0.8, coreScale: 0.92, centerY: 0.04 });
+    galaxy.setView({ flatten: 0.82, coreScale: 0.92, centerY: 0.14 });
     window.__galaxy = galaxy;
   } catch (err) {
     console.warn("[galaxy] disabled:", err);

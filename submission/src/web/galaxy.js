@@ -1,215 +1,265 @@
-/* ===== Starwish galaxy: orbiting stars, spin-up, big bang, reform =====
-   Canvas 2D, no dependencies.
-   Perf rules: one rAF loop, pause when hidden/inactive, cached gradients,
-   reused arrays, reduced-motion path, adaptive star budget. */
+/* ===== Starwish galaxy: baked photoreal-ish spiral + runtime rotation =====
+   Builds the galaxy once into offscreen canvases (dense arms, dust lanes,
+   pink nebulae, warm bulge, background field), then spins/composites it.
+   Canvas 2D only; one rAF loop; pauses when hidden or inactive. */
 (function () {
   "use strict";
 
-  var PALETTES = {
-    gold: ["#ffd479", "#fff3d4", "#9fd8ff", "#ffb4c8"],
-    ice: ["#9fd8ff", "#eaf6ff", "#c9b6ff", "#ffd479"],
-    ember: ["#ffb4c8", "#ffe3c4", "#ffd479", "#c9b6ff"]
-  };
+  function gauss() {
+    var u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
-  function sprite(color, size) {
+  function makeCanvas(w, h) {
     var c = document.createElement("canvas");
-    c.width = c.height = size;
-    var g = c.getContext("2d");
-    var r = size / 2;
-    var grad = g.createRadialGradient(r, r, 0, r, r, r);
-    grad.addColorStop(0, "#ffffff");
-    grad.addColorStop(0.08, color);
-    grad.addColorStop(0.3, color);
-    grad.addColorStop(0.62, color);
-    grad.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = grad;
-    g.fillRect(0, 0, size, size);
+    c.width = w; c.height = h;
     return c;
+  }
+
+  /* ---------- background star field ---------- */
+  function buildStarField(size) {
+    var c = makeCanvas(size, size);
+    var g = c.getContext("2d");
+    for (var i = 0; i < 1400; i++) {
+      var x = Math.random() * size, y = Math.random() * size;
+      var r = Math.random() < 0.94 ? 0.6 : 1.3;
+      var a = 0.25 + Math.random() * 0.6;
+      g.fillStyle = "rgba(" + (220 + Math.floor(Math.random() * 35)) + "," +
+        (225 + Math.floor(Math.random() * 30)) + ",255," + a.toFixed(2) + ")";
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+      if (Math.random() < 0.012) {
+        g.strokeStyle = "rgba(220,235,255,.45)";
+        g.lineWidth = 0.7;
+        g.beginPath();
+        g.moveTo(x - 5, y); g.lineTo(x + 5, y);
+        g.moveTo(x, y - 5); g.lineTo(x, y + 5);
+        g.stroke();
+      }
+    }
+    return c;
+  }
+
+  /* ---------- galaxy texture ---------- */
+  function buildGalaxy(size, palette) {
+    var c = makeCanvas(size, size);
+    var g = c.getContext("2d");
+    var cx = size / 2, cy = size / 2, R = size * 0.44;
+    var img = g.createImageData(size, size);
+    var d = img.data;
+
+    function add(x, y, r, gg, b, a) {
+      var xi = x | 0, yi = y | 0;
+      if (xi < 1 || yi < 1 || xi >= size - 1 || yi >= size - 1) return;
+      var i = (yi * size + xi) * 4;
+      d[i] = Math.min(255, d[i] + r * a);
+      d[i + 1] = Math.min(255, d[i + 1] + gg * a);
+      d[i + 2] = Math.min(255, d[i + 2] + b * a);
+      d[i + 3] = Math.min(255, d[i + 3] + a * 255);
+    }
+
+    var disc = g.createRadialGradient(cx, cy, 0, cx, cy, R * 1.08);
+    disc.addColorStop(0, "rgba(255,232,190,.55)");
+    disc.addColorStop(0.16, "rgba(205,195,255,.30)");
+    disc.addColorStop(0.55, "rgba(110,130,230,.18)");
+    disc.addColorStop(1, "rgba(60,80,160,0)");
+    g.fillStyle = disc;
+    g.beginPath(); g.arc(cx, cy, R * 1.08, 0, Math.PI * 2); g.fill();
+
+    var arms = 3;
+    var armTight = 3.05;
+    // spiral arms: two populations, young blue knots + older warm stars
+    for (var i = 0; i < 260000; i++) {
+      var t = Math.pow(Math.random(), 0.62);
+      var rr = 0.045 + t * 0.98;
+      var arm = i % arms;
+      var th = arm * (Math.PI * 2 / arms) + Math.log(1 + rr * 4.4) * armTight + gauss() * 0.085;
+      var rad = rr * R;
+      var x = cx + Math.cos(th) * rad + gauss() * 2.6;
+      var y = cy + Math.sin(th) * rad * 0.8 + gauss() * 2.6;
+      var m = clamp(rr * 1.15, 0, 1);
+      var r0 = 255 * (1 - m) + 132 * m;
+      var g0 = 226 * (1 - m) + 176 * m;
+      var b0 = 176 * (1 - m) + 255 * m;
+      add(x, y, r0, g0, b0, 0.06 + Math.random() * 0.4);
+    }
+    // inter-arm field (dim smooth population)
+    for (var j = 0; j < 120000; j++) {
+      var ang = Math.random() * Math.PI * 2;
+      var rj = Math.pow(Math.random(), 0.55) * R * 1.02;
+      var xj = cx + Math.cos(ang) * rj;
+      var yj = cy + Math.sin(ang) * rj * 0.8;
+      add(xj, yj, 190, 205, 255, 0.03 + Math.random() * 0.09);
+    }
+    // inner disc: warm haze between the bulge and the arms
+    for (var q = 0; q < 70000; q++) {
+      var aq = Math.random() * Math.PI * 2;
+      var rq = (0.08 + Math.pow(Math.random(), 1.4) * 0.42) * R;
+      add(cx + Math.cos(aq) * rq, cy + Math.sin(aq) * rq * 0.8,
+        255, 224, 190, 0.05 + Math.random() * 0.12);
+    }
+    // bulge: dense warm core stars
+    for (var k = 0; k < 30000; k++) {
+      var a2 = Math.random() * Math.PI * 2;
+      var r2 = Math.pow(Math.random(), 2.1) * R * 0.2;
+      add(cx + Math.cos(a2) * r2, cy + Math.sin(a2) * r2 * 0.9,
+        255, 232 + Math.random() * 20, 190 + Math.random() * 40, 0.14 + Math.random() * 0.45);
+    }
+    g.putImageData(img, 0, 0);
+
+    // ---- dust lanes: dark filaments hugging the arms ----
+    g.globalCompositeOperation = "source-over";
+    for (var a = 0; a < arms; a++) {
+      for (var s = 0; s < 46; s++) {
+        var t2 = 0.16 + Math.random() * 0.8;
+        var rad2 = t2 * R;
+        var th2 = a * (Math.PI * 2 / arms) + Math.log(1 + t2 * 4.4) * armTight + (Math.random() - 0.5) * 0.16;
+        g.save();
+        g.translate(cx + Math.cos(th2) * rad2, cy + Math.sin(th2) * rad2 * 0.8);
+        g.rotate(th2 + Math.PI / 2);
+        g.strokeStyle = "rgba(26,14,20," + (0.10 + Math.random() * 0.16).toFixed(3) + ")";
+        g.lineWidth = 2 + Math.random() * 9;
+        g.beginPath();
+        g.arc(0, 0, 18 + Math.random() * 60, -0.5, 0.5);
+        g.stroke();
+        g.restore();
+      }
+    }
+
+    // ---- emission nebulae: pink / magenta knots along arms ----
+    g.globalCompositeOperation = "lighter";
+    for (var n = 0; n < 900; n++) {
+      var tn = 0.14 + Math.pow(Math.random(), 0.7) * 0.84;
+      var radn = tn * R;
+      var armN = n % arms;
+      var thn = armN * (Math.PI * 2 / arms) + Math.log(1 + tn * 4.4) * armTight + gauss() * 0.12;
+      var xn = cx + Math.cos(thn) * radn;
+      var yn = cy + Math.sin(thn) * radn * 0.8;
+      var sz = 3 + Math.random() * 15;
+      var gr = g.createRadialGradient(xn, yn, 0, xn, yn, sz);
+      var hue = Math.random() < 0.62 ? "255,120,180" : "180,130,255";
+      gr.addColorStop(0, "rgba(" + hue + ",.28)");
+      gr.addColorStop(0.45, "rgba(" + hue + ",.14)");
+      gr.addColorStop(1, "rgba(" + hue + ",0)");
+      g.fillStyle = gr;
+      g.beginPath(); g.arc(xn, yn, sz, 0, Math.PI * 2); g.fill();
+    }
+
+    // ---- bright stars with diffraction spikes ----
+    for (var b2 = 0; b2 < 90; b2++) {
+      var tb = 0.1 + Math.random() * 0.9;
+      var rb = tb * R;
+      var ab = Math.random() * Math.PI * 2;
+      var xb = cx + Math.cos(ab) * rb, yb = cy + Math.sin(ab) * rb * 0.8;
+      var bg = g.createRadialGradient(xb, yb, 0, xb, yb, 7);
+      bg.addColorStop(0, "rgba(255,255,255,.95)");
+      bg.addColorStop(0.3, "rgba(210,230,255,.35)");
+      bg.addColorStop(1, "rgba(210,230,255,0)");
+      g.fillStyle = bg;
+      g.beginPath(); g.arc(xb, yb, 7, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = "rgba(220,235,255,.30)";
+      g.lineWidth = 0.8;
+      g.beginPath();
+      g.moveTo(xb - 9, yb); g.lineTo(xb + 9, yb);
+      g.moveTo(xb, yb - 9); g.lineTo(xb, yb + 9);
+      g.stroke();
+    }
+
+    // ---- core glow + global tint ----
+    var core = g.createRadialGradient(cx, cy, 0, cx, cy, R * 0.62);
+    core.addColorStop(0, "rgba(255,252,240,1)");
+    core.addColorStop(0.12, "rgba(255,244,214,.92)");
+    core.addColorStop(0.32, "rgba(255,220,160,.42)");
+    core.addColorStop(0.72, "rgba(255,200,130,.12)");
+    core.addColorStop(1, "rgba(255,190,120,0)");
+    g.fillStyle = core;
+    g.beginPath(); g.arc(cx, cy, R * 0.62, 0, Math.PI * 2); g.fill();
+
+    var halo = g.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.15);
+    halo.addColorStop(0, "rgba(80,90,160,.10)");
+    halo.addColorStop(0.7, "rgba(50,60,120,.05)");
+    halo.addColorStop(1, "rgba(30,40,80,0)");
+    g.fillStyle = halo;
+    g.beginPath(); g.arc(cx, cy, R * 1.15, 0, Math.PI * 2); g.fill();
+
+    // soften the 1px grain
+    var soft = makeCanvas(size, size);
+    var sg = soft.getContext("2d");
+    if ("filter" in sg) sg.filter = "blur(0.5px)";
+    sg.drawImage(c, 0, 0);
+    return soft;
   }
 
   function create(canvas, opts) {
     opts = opts || {};
     var ctx = canvas.getContext("2d", { alpha: false });
     var W = 1, H = 1, dpr = 1, R = 1;
-    var stars = [], dust = [], positions = [];
-    var sprites = [], coreSprite = null, hazeSprite = null;
-    var palette = "gold";
+    var TEX = 2048;
+    var galaxyTex = null, fieldTex = null;
+    var rot = 0, spin = 1, targetSpin = 1;
     var mode = "orbit";
-    var spin = 1, targetSpin = 1;
     var t = 0, last = 0, raf = 0, running = false, active = true;
-    var flash = 0, ring = 0, bangT = 0, reformT = 0;
+    var flash = 0, ring = 0, bangT = 0, alphaG = 1;
+    var particles = [];
+    var samples = [];
     var pointer = { x: 0, y: 0, active: false };
-    var starCount = opts.starCount || 1500, maxStars = starCount;
+    var view = { flatten: 0.8, coreScale: 1, centerY: 0 };
     var reduce = !!opts.reduceMotion;
-    var nebGrad = null;
-    var view = { flatten: 0.56, coreScale: 0.64, centerY: 0 };
-    var fps = 60, frameAcc = 0, frameN = 0, quality = 1;
+    var fps = 60, acc = 0, n = 0, quality = 1;
 
-    function buildSprites() {
-      var cols = PALETTES[palette] || PALETTES.gold;
-      sprites = cols.map(function (c) { return sprite(c, 32); });
-      var core = document.createElement("canvas");
-      core.width = core.height = 256;
-      var g = core.getContext("2d");
-      var gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-      gr.addColorStop(0, "rgba(255,255,255,1)");
-      gr.addColorStop(0.07, "rgba(255,244,214,.96)");
-      gr.addColorStop(0.24, "rgba(255,212,121,.42)");
-      gr.addColorStop(0.55, "rgba(255,170,90,.10)");
-      gr.addColorStop(1, "rgba(255,150,80,0)");
-      g.fillStyle = gr;
-      g.fillRect(0, 0, 256, 256);
-      coreSprite = core;
-    }
-
-    function buildHaze() {
-      var c = document.createElement("canvas");
-      c.width = c.height = 512;
-      var g = c.getContext("2d");
-      var gr = g.createRadialGradient(256, 256, 0, 256, 256, 256);
-      gr.addColorStop(0, "rgba(255,228,170,.30)");
-      gr.addColorStop(0.22, "rgba(255,200,130,.14)");
-      gr.addColorStop(0.55, "rgba(150,170,255,.07)");
-      gr.addColorStop(1, "rgba(80,90,160,0)");
-      g.fillStyle = gr;
-      g.fillRect(0, 0, 512, 512);
-      g.globalCompositeOperation = "lighter";
+    function build() {
+      galaxyTex = buildGalaxy(TEX, "gold");
+      fieldTex = buildStarField(1024);
+      // sample arm positions for the bang particles
+      samples.length = 0;
       for (var i = 0; i < 2200; i++) {
-        var ang = Math.random() * Math.PI * 2;
-        var rad = Math.pow(Math.random(), 0.6) * 240;
-        var x = 256 + Math.cos(ang) * rad;
-        var y = 256 + Math.sin(ang) * rad * 0.58;
-        var sz = Math.random() < 0.85 ? 0.8 : 1.6;
-        g.fillStyle = "rgba(" + (200 + Math.floor(Math.random() * 55)) + "," +
-          (190 + Math.floor(Math.random() * 60)) + "," + (170 + Math.floor(Math.random() * 80)) + "," +
-          (0.05 + Math.random() * 0.16).toFixed(3) + ")";
-        g.beginPath();
-        g.arc(x, y, sz, 0, Math.PI * 2);
-        g.fill();
-      }
-      hazeSprite = c;
-    }
-
-    function seed() {
-      stars.length = 0;
-      dust.length = 0;
-      var arms = 3;
-      for (var i = 0; i < starCount; i++) {
-        var inner = Math.pow(Math.random(), 1.55);
-        var rn = 0.04 + Math.pow(inner, 1.25) * 0.52;
-        var arm = i % arms;
-        var spiral = arm * (Math.PI * 2 / arms) + Math.log(rn * 10 + 1) * 2.1;
-        var spread = 0.22 + rn * 0.95;
-        var halo = Math.random() < 0.18;
-        var a = halo ? Math.random() * Math.PI * 2 : spiral + (Math.random() - 0.5) * spread;
-        stars.push({
-          rn: halo ? 0.05 + Math.random() * 0.52 : rn,
-          base: rn,
-          a: a,
-          w: (0.30 + 0.16 / (0.4 + rn * 2.4)) * (0.94 + Math.random() * 0.12),
-          size: 1.5 + Math.random() * 3.2 + (halo ? 0 : 0.7),
-          ci: Math.random() < 0.66 ? 0 : 1 + Math.floor(Math.random() * 3),
-          ecc: 0.02 + Math.random() * 0.07,
-          tw: Math.random() * Math.PI * 2,
-          alive: 1,
-          fly: 0.6 + Math.random() * 1.6
+        var t2 = Math.pow(Math.random(), 0.6);
+        var rr = 0.06 + t2 * 0.94;
+        var arm = i % 3;
+        var th = arm * (Math.PI * 2 / 3) + Math.log(1 + rr * 4.4) * 2.15 + gauss() * 0.1;
+        samples.push({
+          cos: Math.cos(th), sin: Math.sin(th), r: rr,
+          c: rr < 0.45 ? "255,225,170" : "170,195,255"
         });
       }
-      for (var d = 0; d < 220; d++) {
-        var dr = 0.07 + Math.pow(Math.random(), 0.75) * 0.46;
-        dust.push({ rn: dr, a: Math.random() * Math.PI * 2, w: 0.16 + 0.7 / (0.4 + dr * 3.2), size: 0.7 + Math.random() });
-      }
-      positions = new Array(stars.length);
-    }
-
-    function buildNebula() {
-      nebGrad = ctx.createRadialGradient(W / 2, H * 0.5, 0, W / 2, H * 0.5, R * 1.2);
-      nebGrad.addColorStop(0, "rgba(58,48,112,.20)");
-      nebGrad.addColorStop(0.5, "rgba(26,36,84,.09)");
-      nebGrad.addColorStop(1, "rgba(4,6,15,0)");
     }
 
     function resize() {
       var r = canvas.getBoundingClientRect();
-      if (r.width < 2 || r.height < 2) return; // hidden screen: keep the last valid buffer
+      if (r.width < 2 || r.height < 2) return;
       dpr = Math.min(2, window.devicePixelRatio || 1);
       W = Math.max(1, Math.round(r.width));
       H = Math.max(1, Math.round(r.height));
       var bw = Math.round(W * dpr), bh = Math.round(H * dpr);
-      if (canvas.width !== bw || canvas.height !== bh) {
-        canvas.width = bw;
-        canvas.height = bh;
-      }
+      if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       R = Math.min(W, H) * 0.5;
       ctx.fillStyle = "#04060f";
       ctx.fillRect(0, 0, W, H);
-      buildNebula();
     }
 
-    function posOf(s, dt) {
-      var rr = (s.rn + Math.sin(t * 0.6 + s.tw * 3) * 0.004) * R * 2 * (1 + s.ecc * Math.cos(s.a * 2));
-      var x = Math.cos(s.a) * rr;
-      var y = Math.sin(s.a) * rr * view.flatten;
-      var px = 0, py = 0;
-      if (pointer.active && !reduce) {
-        px = (pointer.x - W / 2) * 0.014;
-        py = (pointer.y - H / 2) * 0.011;
-        var ddx = x + W / 2 - pointer.x, ddy = y + H / 2 - pointer.y;
-        var dd = Math.sqrt(ddx * ddx + ddy * ddy);
-        if (dd < 130 && dd > 1) {
-          var push = (1 - dd / 130) * 26;
-          x += (ddx / dd) * push;
-          y += (ddy / dd) * push;
-        }
-      }
-      s.a += s.w * spin * (reduce ? 0.3 : 1) * dt;
-      var back = s.a - s.w * spin * 0.045;
-      var rr2 = s.rn * R * 2 * (1 + s.ecc * Math.cos(back * 2));
-      var x2 = Math.cos(back) * rr2, y2 = Math.sin(back) * rr2 * view.flatten;
-      var cy = H * (0.5 + view.centerY);
-      return { x: x + px + W / 2, y: y + py + cy, x2: x2 + px + W / 2, y2: y2 + py + cy, depth: Math.sin(s.a) };
-    }
-
-    function drawStar(s, p) {
-      var depthScale = 0.6 + (p.depth + 1) * 0.2;
-      var twinkle = 0.84 + 0.16 * Math.sin(t * 2.2 + s.tw);
-      var size = s.size * depthScale * 1.75;
-      var base = (mode === "bang" ? s.alive : 1) * twinkle * (0.68 + depthScale * 0.4);
-      if (reduce) base *= 0.9;
-      if (mode === "bang") {
-        var dx = p.x - W / 2, dy = p.y - H / 2;
-        ctx.globalAlpha = base * 0.55;
-        ctx.strokeStyle = "#ffe9b8";
-        ctx.lineWidth = Math.max(0.6, size * 0.4);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(p.x - dx * 0.12, p.y - dy * 0.12);
-        ctx.stroke();
-      } else if (!reduce && spin > 1.6) {
-        ctx.globalAlpha = base * 0.22 * Math.min(3, spin);
-        ctx.strokeStyle = "#ffe9b8";
-        ctx.lineWidth = Math.max(0.5, size * 0.22);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(p.x2, p.y2);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = base;
-      ctx.drawImage(sprites[s.ci], p.x - size / 2, p.y - size / 2, size, size);
-    }
-
-    function drawCore() {
-      var pulse = 1 + Math.sin(t * 1.7) * 0.035 + (spin - 1) * 0.018;
-      var cs = R * view.coreScale * pulse;
-      var cy = H * (0.5 + view.centerY);
-      ctx.globalAlpha = mode === "bang" ? 0.2 : 1;
-      ctx.drawImage(coreSprite, W / 2 - cs / 2, cy - cs / 2, cs, cs);
+    function drawField() {
+      var s = Math.max(W, H) * 1.1;
+      ctx.globalAlpha = 0.55;
+      ctx.drawImage(fieldTex, W / 2 - s / 2, H / 2 - s / 2, s, s);
       ctx.globalAlpha = 1;
-      ctx.beginPath();
-      ctx.fillStyle = "rgba(255,255,255,.95)";
-      ctx.arc(W / 2, cy, Math.max(1.5, R * 0.011), 0, Math.PI * 2);
-      ctx.fill();
+    }
+
+    function drawGalaxy() {
+      var size = R * 2.35;
+      var cy = H * (0.5 + view.centerY);
+      var px = pointer.active && !reduce ? (pointer.x - W / 2) * 0.02 : 0;
+      var py = pointer.active && !reduce ? (pointer.y - H / 2) * 0.016 : 0;
+      ctx.save();
+      ctx.translate(W / 2 + px, cy + py);
+      ctx.rotate(rot);
+      ctx.scale(1, view.flatten / 0.8);
+      ctx.globalAlpha = alphaG;
+      ctx.drawImage(galaxyTex, -size / 2, -size / 2, size, size);
+      ctx.restore();
+      ctx.globalAlpha = 1;
     }
 
     function frame(now) {
@@ -219,76 +269,61 @@
       var dt = Math.min(0.05, raw);
       last = now;
       t += dt;
-
-      // fps sample uses real frame time (not the clamped step)
-      frameAcc += raw; frameN++;
-      if (frameN >= 45) {
-        fps = frameN / frameAcc;
-        frameAcc = 0; frameN = 0;
-        if (fps < 38 && quality > 0.5 && starCount > 1500) {
-          quality = 0.6;
-          starCount = Math.round(maxStars * quality);
-          seed();
-        }
+      acc += raw; n++;
+      if (n >= 45) {
+        fps = n / acc; acc = 0; n = 0;
+        if (fps < 40 && quality > 0.5) { quality = 0.6; }
       }
 
-      spin += (targetSpin - spin) * Math.min(1, dt * 3.4);
+      spin += (targetSpin - spin) * Math.min(1, dt * 3.2);
+      rot += spin * (reduce ? 0.012 : 0.05) * dt;
 
       if (mode === "bang") {
         bangT += dt;
-        var fadeAfter = 1.15;
-        for (var bi = 0; bi < stars.length; bi++) {
-          var bs = stars[bi];
-          bs.rn += bs.fly * 0.85 * dt;
-          bs.alive = Math.max(0, 1 - Math.max(0, bangT - fadeAfter) * 1.4);
+        alphaG = Math.max(0, 1 - bangT * 1.1);
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var p = particles[i];
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          p.vx *= 0.992; p.vy *= 0.992;
+          p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
         }
-      } else if (mode === "reform") {
-        reformT += dt;
-        var k = Math.min(1, reformT / 1.2);
-        var ease = 1 - Math.pow(1 - k, 3);
-        for (var ri = 0; ri < stars.length; ri++) stars[ri].rn = stars[ri].base * (1.4 - 0.4 * ease);
-        if (k >= 1) { mode = "orbit"; }
+      } else if (alphaG < 1) {
+        alphaG = Math.min(1, alphaG + dt * 0.9);
       }
 
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = "#04060f";
       ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = nebGrad;
-      ctx.fillRect(0, 0, W, H);
+      drawField();
       ctx.globalCompositeOperation = "lighter";
+      drawGalaxy();
 
-      if (hazeSprite && mode !== "bang") {
-        ctx.save();
-        ctx.translate(W / 2, H / 2);
-        ctx.rotate(t * 0.035 * spin);
-        ctx.globalAlpha = 0.7;
-        var hs = R * 4.8;
-        ctx.drawImage(hazeSprite, -hs / 2, -hs / 2, hs, hs);
-        ctx.restore();
+      if (mode === "bang") {
+        for (var k = 0; k < particles.length; k++) {
+          var q = particles[k];
+          var a = Math.max(0, q.life / q.ttl);
+          ctx.globalAlpha = a * 0.85;
+          ctx.strokeStyle = "rgba(" + q.c + ",1)";
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(q.x, q.y);
+          ctx.lineTo(q.x - q.vx * 0.035, q.y - q.vy * 0.035);
+          ctx.stroke();
+          ctx.globalAlpha = a;
+          ctx.fillStyle = "rgba(" + q.c + ",1)";
+          ctx.fillRect(q.x - 0.8, q.y - 0.8, 1.6, 1.6);
+        }
         ctx.globalAlpha = 1;
       }
 
-      var i, p;
-      for (i = 0; i < dust.length; i++) {
-        var u = dust[i];
-        p = posOf(u, dt);
-        ctx.globalAlpha = 0.05 + 0.05 * (1 - u.rn);
-        var ds = u.size * 2.4 * (0.7 + p.depth * 0.3);
-        ctx.drawImage(sprites[0], p.x - ds / 2, p.y - ds / 2, ds, ds);
-      }
-
-      for (i = 0; i < stars.length; i++) positions[i] = posOf(stars[i], dt);
-      for (i = 0; i < stars.length; i++) if (positions[i].depth <= 0) drawStar(stars[i], positions[i]);
-      drawCore();
-      for (i = 0; i < stars.length; i++) if (positions[i].depth > 0) drawStar(stars[i], positions[i]);
-
       if (ring > 0.001) {
         ring += dt * 1.4;
-        ctx.globalAlpha = Math.max(0, 1 - ring / 1.7) * 0.75;
+        ctx.globalAlpha = Math.max(0, 1 - ring / 1.7) * 0.7;
         ctx.strokeStyle = "rgba(255,232,180,.9)";
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.arc(W / 2, H / 2, ring * R * 2.8, 0, Math.PI * 2);
+        ctx.arc(W / 2, H * (0.5 + view.centerY), ring * R * 2.6, 0, Math.PI * 2);
         ctx.stroke();
       }
       if (flash > 0.001) {
@@ -306,84 +341,74 @@
       raf = requestAnimationFrame(frame);
     }
 
-    function start() {
-      if (running) return;
-      running = true;
-      last = 0;
-      raf = requestAnimationFrame(frame);
-    }
-    function stop() {
-      running = false;
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
-    }
+    function start() { if (running) return; running = true; last = 0; raf = requestAnimationFrame(frame); }
+    function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
 
-    seed();
-    buildSprites();
-    buildHaze();
+    build();
     resize();
     start();
 
-    if (document.addEventListener) {
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) { stop(); }
-        else if (active) { start(); }
-      });
-    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop();
+      else if (active) start();
+    });
 
     return {
       resize: resize,
       setPointer: function (x, y, on) { pointer.x = x; pointer.y = y; pointer.active = !!on; },
+      setPalette: function () {},
+      setStarCount: function () {},
       setView: function (v) {
         if (!v) return;
         if (typeof v.flatten === "number") view.flatten = v.flatten;
         if (typeof v.coreScale === "number") view.coreScale = v.coreScale;
         if (typeof v.centerY === "number") view.centerY = v.centerY;
-        if (typeof v.starCount === "number" && v.starCount !== starCount) {
-          maxStars = v.starCount; starCount = v.starCount; quality = 1; seed();
-        }
       },
-      setPalette: function (p) { palette = PALETTES[p] ? p : "gold"; buildSprites(); },
-      setStarCount: function (n) { maxStars = n; starCount = n; quality = 1; seed(); },
       setActive: function (v) {
         active = !!v;
-        if (active) {
-          if (mode === "reform") {
-            mode = "orbit";
-            for (var i = 0; i < stars.length; i++) stars[i].rn = stars[i].base;
-          }
-          resize();
-          start();
-        } else {
-          stop();
-        }
+        if (active) { if (mode === "bang") { mode = "orbit"; alphaG = 1; particles.length = 0; } resize(); start(); }
+        else stop();
       },
-      nudge: function (da) {
-        for (var i = 0; i < stars.length; i++) stars[i].a += da;
-        for (var j = 0; j < dust.length; j++) dust[j].a += da;
-      },
-      spinUp: function () { if (mode === "orbit") targetSpin = 10; },
-      idle: function () { if (mode === "orbit") targetSpin = 1; },
+      nudge: function (da) { rot += da; },
+      spinUp: function () { if (mode !== "bang") targetSpin = 9; },
+      idle: function () { if (mode !== "bang") targetSpin = 1; },
       bang: function () {
         if (mode === "bang") return;
         mode = "bang";
-        targetSpin = 0.2;
+        targetSpin = 0.3;
         flash = 1;
         ring = 0.01;
         bangT = 0;
-        for (var i = 0; i < stars.length; i++) stars[i].alive = 1;
+        alphaG = 1;
+        particles.length = 0;
+        var cx = W / 2, cy = H * (0.5 + view.centerY);
+        var size = R * 2.35;
+        for (var i = 0; i < samples.length; i++) {
+          var s = samples[i];
+          var x = cx + s.cos * s.r * size;
+          var y = cy + s.sin * s.r * size * view.flatten;
+          var dx = x - cx, dy = y - cy;
+          var d = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+          var sp = 160 + Math.random() * 520;
+          particles.push({
+            x: x, y: y,
+            vx: (dx / d) * sp + (Math.random() - 0.5) * 60,
+            vy: (dy / d) * sp + (Math.random() - 0.5) * 60,
+            life: 0.9 + Math.random() * 1.1,
+            ttl: 2,
+            c: s.c
+          });
+        }
       },
       reform: function () {
-        mode = "reform";
-        reformT = 0;
+        mode = "orbit";
         targetSpin = 1;
-        flash = 0;
-        ring = 0;
-        seed();
-        for (var i = 0; i < stars.length; i++) stars[i].rn = stars[i].base * 1.4;
+        flash = 0; ring = 0;
+        particles.length = 0;
+        alphaG = 0;
       },
       stats: function () {
-        return { stars: stars.length, spin: spin, mode: mode, w: W, h: H, fps: Math.round(fps), quality: quality, active: active };
+        return { stars: "tex", spin: spin, mode: mode, w: W, h: H, fps: Math.round(fps), quality: quality, active: active };
       }
     };
   }
