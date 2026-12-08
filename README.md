@@ -9,7 +9,7 @@
 | 1 开场 | 2 许愿 |
 |---|---|
 | ![开场](docs/screen-intro.png) | ![许愿](docs/screen-wish.png) |
-| 星辰聚拢，鼠标移动会推开星尘 | 整页银河（Hubble M101 影像，CC BY 4.0 + 实时公转星层）；点星核展开「定制星愿符」卡片，点卡片外收起 |
+| 星辰聚拢，鼠标移动会推开星尘 | 整页银河（自研 5 旋臂程序化星系 + 实时公转星层；可选 Hubble M101 影像）；点星核展开「定制星愿符」卡片，点卡片外收起 |
 
 | 3 结果 | 4 个人 |
 |---|---|
@@ -66,7 +66,7 @@ tools/                 官方 checker、submission_check、评测输入
 
 ## 第三方组件
 
-开场页星空由 MIT 许可的 [starflow](https://github.com/Win-Hao/starflow) 渲染（内置 three.js 与 postprocessing）；许愿页银河背景使用 ESA/Hubble & NASA 的 M101 影像（CC BY 4.0，页面左下角署名），实时星层为自研 Canvas 2D。详见 [submission/THIRD_PARTY_NOTICES.md](submission/THIRD_PARTY_NOTICES.md)。
+开场页星空由 MIT 许可的 [starflow](https://github.com/Win-Hao/starflow) 渲染（内置 three.js 与 postprocessing）；许愿页银河为自研程序化生成（`?galaxy=photo` 可切换为 ESA/Hubble & NASA 的 M101 影像，CC BY 4.0），实时星层为自研 Canvas 2D。详见 [submission/THIRD_PARTY_NOTICES.md](submission/THIRD_PARTY_NOTICES.md)。
 
 ## 声明
 

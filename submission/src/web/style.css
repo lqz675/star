@@ -1129,7 +1129,7 @@ body.shader-mode #sky{display:none}
 
 /* v18: photo credit */
 .sky-credit{
-  position:absolute;left:16px;bottom:12px;z-index:2;margin:0;
+  display:none;position:absolute;left:16px;bottom:12px;z-index:2;margin:0;
   font-size:9.5px;letter-spacing:.04em;color:rgba(220,228,248,.38);
 }
 @media (max-width:700px){.sky-credit{left:10px;bottom:8px;font-size:8.5px}}
@@ -1143,3 +1143,4 @@ body.shader-mode #sky{display:none}
 
 /* v19: photograph grade */
 body.photo-mode #sky{filter:brightness(1.08) saturate(1.12) contrast(1.03)}
+body.photo-mode .sky-credit{display:block}

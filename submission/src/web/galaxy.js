@@ -81,7 +81,7 @@
       var phase = arm * (Math.PI * 2 / arms) + Math.random() * 0.2;
 
       // main arm
-      for (var i = 0; i < 78000; i++) {
+      for (var i = 0; i < 98000; i++) {
         var t = Math.pow(Math.random(), 0.6);
         var rr = 0.04 + t * 0.99;
         var th = phase + Math.log(1 + rr * 4.6) * pitch + gauss() * 0.075;
@@ -93,12 +93,12 @@
       }
 
       // branching spurs
-      for (var sp = 0; sp < 20; sp++) {
+      for (var sp = 0; sp < 26; sp++) {
         var t0 = 0.12 + Math.random() * 0.78;
         var th0 = phase + Math.log(1 + t0 * 4.6) * pitch;
         var bend = (Math.random() < 0.5 ? -1 : 1) * (0.6 + Math.random() * 1.4);
         var len = 0.035 + Math.random() * 0.09;
-        for (var k = 0; k < 1400; k++) {
+        for (var k = 0; k < 1500; k++) {
           var tt = t0 + Math.random() * len;
           var rr2 = tt * 1.0;
           var th2 = th0 + (tt - t0) * bend * 9 + gauss() * 0.06;
@@ -108,6 +108,16 @@
               cy + Math.sin(th2) * rad2 * 0.8 + gauss() * 1.8,
               c2[0], c2[1], c2[2], 0.04 + Math.random() * 0.26);
         }
+      }
+
+      // faint outer extension
+      for (var oe = 0; oe < 6000; oe++) {
+        var to = 0.9 + Math.random() * 0.18;
+        var tho = phase + Math.log(1 + to * 4.6) * pitch + gauss() * 0.12;
+        var ro = to * R;
+        var co = armColor(to, 0);
+        add(cx + Math.cos(tho) * ro, cy + Math.sin(tho) * ro * 0.8,
+            co[0], co[1], co[2], 0.02 + Math.random() * 0.06);
       }
     }
 
@@ -136,7 +146,7 @@
     }
 
     // young blue clusters on the arms
-    for (var cl = 0; cl < 260; cl++) {
+    for (var cl = 0; cl < 360; cl++) {
       var tc = 0.1 + Math.pow(Math.random(), 0.8) * 0.85;
       var ac = (cl % arms) * (Math.PI * 2 / arms) +
                Math.log(1 + tc * 4.6) * (2.25 + (cl % 3) * 0.42) + gauss() * 0.12;
@@ -144,7 +154,7 @@
       var cxp = cx + Math.cos(ac) * rc;
       var cyp = cy + Math.sin(ac) * rc * 0.8;
       var cs = 2 + Math.random() * 7;
-      for (var m2 = 0; m2 < 26; m2++) {
+      for (var m2 = 0; m2 < 30; m2++) {
         add(cxp + gauss() * cs, cyp + gauss() * cs * 0.8,
             190 + Math.random() * 50, 210 + Math.random() * 40, 255,
             0.18 + Math.random() * 0.5);
@@ -152,7 +162,7 @@
     }
 
     // distant background galaxies / faint field stars
-    for (var bg = 0; bg < 26; bg++) {
+    for (var bg = 0; bg < 40; bg++) {
       var xb = Math.random() * size, yb = Math.random() * size;
       var sb = 3 + Math.random() * 6;
       for (var n2 = 0; n2 < 40; n2++) {
@@ -184,7 +194,7 @@
     for (var ga = 0; ga < arms; ga++) {
       var gp = 2.25 + (ga % 3) * 0.42;
       var gph = ga * (Math.PI * 2 / arms);
-      for (var gi = 0; gi < 14000; gi++) {
+      for (var gi = 0; gi < 18000; gi++) {
         var gt = Math.pow(Math.random(), 0.6);
         var grr = 0.05 + gt * 0.96;
         var gth = gph + Math.log(1 + grr * 4.6) * gp + gauss() * 0.09;
@@ -204,14 +214,14 @@
     for (var da = 0; da < arms; da++) {
       var dp = 2.25 + (da % 3) * 0.42;
       var dph = da * (Math.PI * 2 / arms) + Math.random() * 0.1;
-      for (var ds = 0; ds < 70; ds++) {
+      for (var ds = 0; ds < 95; ds++) {
         var td = 0.14 + Math.random() * 0.82;
         var rd = td * R;
         var thd = dph + Math.log(1 + td * 4.6) * dp + (Math.random() - 0.5) * 0.14;
         g.save();
         g.translate(cx + Math.cos(thd) * rd, cy + Math.sin(thd) * rd * 0.8);
         g.rotate(thd + Math.PI / 2);
-        g.strokeStyle = "rgba(24,12,18," + (0.08 + Math.random() * 0.14).toFixed(3) + ")";
+        g.strokeStyle = "rgba(24,12,18," + (0.12 + Math.random() * 0.18).toFixed(3) + ")";
         g.lineWidth = 1.5 + Math.random() * 8;
         g.beginPath();
         g.arc(0, 0, 12 + Math.random() * 55, -0.45, 0.45);
@@ -222,7 +232,7 @@
 
     // HII regions
     g.globalCompositeOperation = "lighter";
-    for (var hn = 0; hn < 760; hn++) {
+    for (var hn = 0; hn < 980; hn++) {
       var th2 = 0.08 + Math.pow(Math.random(), 0.7) * 0.9;
       var rh = th2 * R;
       var ah = (hn % arms) * (Math.PI * 2 / arms) +
@@ -239,8 +249,24 @@
       g.beginPath(); g.arc(xh, yh, sh, 0, Math.PI * 2); g.fill();
     }
 
+    // large HII complexes
+    for (var hc = 0; hc < 90; hc++) {
+      var thc = 0.2 + Math.pow(Math.random(), 0.7) * 0.75;
+      var rhc = thc * R;
+      var ahc = (hc % arms) * (Math.PI * 2 / arms) +
+                Math.log(1 + thc * 4.6) * (2.25 + (hc % 3) * 0.42) + gauss() * 0.08;
+      var xhc = cx + Math.cos(ahc) * rhc, yhc = cy + Math.sin(ahc) * rhc * 0.8;
+      var shc = 14 + Math.random() * 22;
+      var grc = g.createRadialGradient(xhc, yhc, 0, xhc, yhc, shc);
+      grc.addColorStop(0, "rgba(255,120,170,.22)");
+      grc.addColorStop(0.5, "rgba(255,100,150,.08)");
+      grc.addColorStop(1, "rgba(255,90,140,0)");
+      g.fillStyle = grc;
+      g.beginPath(); g.arc(xhc, yhc, shc, 0, Math.PI * 2); g.fill();
+    }
+
     // bright stars with diffraction spikes
-    for (var bs = 0; bs < 140; bs++) {
+    for (var bs = 0; bs < 230; bs++) {
       var tb = 0.08 + Math.random() * 0.9;
       var rb2 = tb * R;
       var ab2 = Math.random() * Math.PI * 2;
@@ -289,7 +315,7 @@
     var W = 1, H = 1, dpr = 1, R = 1;
     var TEX = 2048;
     var liveSprites = [];
-    var galaxyTex = null, fieldTex = null, photoTex = null;
+    var galaxyTex = null, fieldTex = null, photoTex = null, built = false;
     var rot = 0, spin = 1, targetSpin = 1;
     var mode = "orbit";
     var t = 0, last = 0, raf = 0, running = false, active = true;
@@ -354,7 +380,7 @@
     }
 
     function build() {
-      if (!/(?:^|[?&])galaxy=proc(?:&|$)/.test(location.search)) loadPhoto();
+      if (/(?:^|[?&])galaxy=photo(?:&|$)/.test(location.search)) loadPhoto();
       buildSprites();
       seedLive();
       galaxyTex = buildGalaxy(TEX, "gold");
@@ -443,7 +469,7 @@
     }
 
     function frame(now) {
-      if (!active) return;
+      if (!active || !galaxyTex) return;
       var raw = last ? (now - last) / 1000 : 0.016;
       if (!last) last = now;
       var dt = Math.min(0.05, raw);
@@ -525,9 +551,8 @@
     function start() { if (running) return; running = true; last = 0; raf = requestAnimationFrame(frame); }
     function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
 
-    build();
     resize();
-    start();
+    if (document.body.classList.contains('screen-wish') && document.body.classList.contains('entered')) build();
 
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) stop();
@@ -548,8 +573,15 @@
       },
       setActive: function (v) {
         active = !!v;
-        if (active) { if (mode === "bang") { mode = "orbit"; alphaG = 1; particles.length = 0; } resize(); start(); }
-        else stop();
+        if (active) {
+          if (!built || !galaxyTex) {
+            try { build(); } catch (e) { console.warn("[galaxy] build failed", e); }
+            built = true;
+          }
+          if (mode === "bang") { mode = "orbit"; alphaG = 1; particles.length = 0; }
+          resize();
+          start();
+        } else stop();
       },
       nudge: function (da) { rot += da; },
       spinUp: function () { if (mode !== "bang") targetSpin = 9; },
