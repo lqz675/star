@@ -927,3 +927,12 @@ section.screen-wish.active{display:block}
 @media (prefers-reduced-motion:reduce){
   .hover-glow{display:none}
 }
+
+
+/* v11: warm bloom behind the opening CTA, matching the rounder intro galaxy */
+.intro-content::after{
+  content:"";position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:-1;
+  width:min(560px,86vw);height:min(340px,44vh);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,224,158,.22),rgba(255,196,120,.09) 55%,rgba(255,180,100,0) 100%);
+  filter:blur(16px);
+}

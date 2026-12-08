@@ -42,6 +42,7 @@
     var starCount = opts.starCount || 1500, maxStars = starCount;
     var reduce = !!opts.reduceMotion;
     var nebGrad = null;
+    var view = { flatten: 0.56, coreScale: 0.64, centerY: 0 };
     var fps = 60, frameAcc = 0, frameN = 0, quality = 1;
 
     function buildSprites() {
@@ -149,7 +150,7 @@
     function posOf(s, dt) {
       var rr = (s.rn + Math.sin(t * 0.6 + s.tw * 3) * 0.004) * R * 2 * (1 + s.ecc * Math.cos(s.a * 2));
       var x = Math.cos(s.a) * rr;
-      var y = Math.sin(s.a) * rr * 0.56;
+      var y = Math.sin(s.a) * rr * view.flatten;
       var px = 0, py = 0;
       if (pointer.active && !reduce) {
         px = (pointer.x - W / 2) * 0.014;
@@ -165,15 +166,16 @@
       s.a += s.w * spin * (reduce ? 0.3 : 1) * dt;
       var back = s.a - s.w * spin * 0.045;
       var rr2 = s.rn * R * 2 * (1 + s.ecc * Math.cos(back * 2));
-      var x2 = Math.cos(back) * rr2, y2 = Math.sin(back) * rr2 * 0.56;
-      return { x: x + px + W / 2, y: y + py + H / 2, x2: x2 + px + W / 2, y2: y2 + py + H / 2, depth: Math.sin(s.a) };
+      var x2 = Math.cos(back) * rr2, y2 = Math.sin(back) * rr2 * view.flatten;
+      var cy = H * (0.5 + view.centerY);
+      return { x: x + px + W / 2, y: y + py + cy, x2: x2 + px + W / 2, y2: y2 + py + cy, depth: Math.sin(s.a) };
     }
 
     function drawStar(s, p) {
       var depthScale = 0.6 + (p.depth + 1) * 0.2;
       var twinkle = 0.84 + 0.16 * Math.sin(t * 2.2 + s.tw);
       var size = s.size * depthScale * 1.75;
-      var base = (mode === "bang" ? s.alive : 1) * twinkle * (0.62 + depthScale * 0.4);
+      var base = (mode === "bang" ? s.alive : 1) * twinkle * (0.68 + depthScale * 0.4);
       if (reduce) base *= 0.9;
       if (mode === "bang") {
         var dx = p.x - W / 2, dy = p.y - H / 2;
@@ -199,13 +201,14 @@
 
     function drawCore() {
       var pulse = 1 + Math.sin(t * 1.7) * 0.035 + (spin - 1) * 0.018;
-      var cs = R * 0.64 * pulse;
+      var cs = R * view.coreScale * pulse;
+      var cy = H * (0.5 + view.centerY);
       ctx.globalAlpha = mode === "bang" ? 0.2 : 1;
-      ctx.drawImage(coreSprite, W / 2 - cs / 2, H / 2 - cs / 2, cs, cs);
+      ctx.drawImage(coreSprite, W / 2 - cs / 2, cy - cs / 2, cs, cs);
       ctx.globalAlpha = 1;
       ctx.beginPath();
       ctx.fillStyle = "rgba(255,255,255,.95)";
-      ctx.arc(W / 2, H / 2, Math.max(1.5, R * 0.011), 0, Math.PI * 2);
+      ctx.arc(W / 2, cy, Math.max(1.5, R * 0.011), 0, Math.PI * 2);
       ctx.fill();
     }
 
@@ -258,8 +261,8 @@
         ctx.save();
         ctx.translate(W / 2, H / 2);
         ctx.rotate(t * 0.035 * spin);
-        ctx.globalAlpha = 0.9;
-        var hs = R * 5.2;
+        ctx.globalAlpha = 0.7;
+        var hs = R * 4.8;
         ctx.drawImage(hazeSprite, -hs / 2, -hs / 2, hs, hs);
         ctx.restore();
         ctx.globalAlpha = 1;
@@ -331,6 +334,15 @@
     return {
       resize: resize,
       setPointer: function (x, y, on) { pointer.x = x; pointer.y = y; pointer.active = !!on; },
+      setView: function (v) {
+        if (!v) return;
+        if (typeof v.flatten === "number") view.flatten = v.flatten;
+        if (typeof v.coreScale === "number") view.coreScale = v.coreScale;
+        if (typeof v.centerY === "number") view.centerY = v.centerY;
+        if (typeof v.starCount === "number" && v.starCount !== starCount) {
+          maxStars = v.starCount; starCount = v.starCount; quality = 1; seed();
+        }
+      },
       setPalette: function (p) { palette = PALETTES[p] ? p : "gold"; buildSprites(); },
       setStarCount: function (n) { maxStars = n; starCount = n; quality = 1; seed(); },
       setActive: function (v) {

@@ -8,10 +8,12 @@ let galaxy = null;
 
 if (canvas && window.__createGalaxy) {
   try {
+    var small = window.innerWidth < 900;
     galaxy = window.__createGalaxy(canvas, {
-      starCount: window.innerWidth < 900 ? 1000 : 2200,
+      starCount: small ? 1700 : 3000,
       reduceMotion: reduce
     });
+    galaxy.setView({ flatten: 0.8, coreScale: 0.92, centerY: 0.04 });
     window.__galaxy = galaxy;
   } catch (err) {
     console.warn("[galaxy] disabled:", err);
@@ -49,6 +51,7 @@ if (galaxy && canvas) {
 window.__starwishEnter = function () {
   if (!galaxy || !frame || !canvas) return;
   if (canvas.parentElement !== frame) frame.insertBefore(canvas, frame.firstChild);
+  galaxy.setView({ flatten: 0.56, coreScale: 0.64, centerY: 0, starCount: window.innerWidth < 900 ? 1000 : 2200 });
   galaxy.resize();
   galaxy.idle();
 };
