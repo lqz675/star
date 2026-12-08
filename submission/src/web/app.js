@@ -28,6 +28,7 @@
   };
 
   var fxBoom = null;
+  var modalMode = 'result';
 
   function getUserId() {
     var id = localStorage.getItem("o4_user_id");
@@ -171,15 +172,37 @@
       html = '<div class="result-glyph">' + GL[state.symbol] + "</div>" + html;
     }
     card.innerHTML = html;
+    modalMode = "result";
     modal.classList.remove("hidden");
   }
 
   function closeResult() {
     var modal = $("resultModal"), card = $("resultCard");
     if (!modal || modal.classList.contains("hidden")) return;
+    if (modalMode === "rules") { modal.classList.add("hidden"); return; }
     var from = card.getBoundingClientRect();
     modal.classList.add("hidden");
     flyMeteor(from.left + from.width / 2, from.top + from.height / 2);
+  }
+
+  function showRules() {
+    var modal = $("resultModal"), card = $("resultCard");
+    if (!modal || !state.activity) return;
+    var tiers = state.activity.tiers || [];
+    var sum = tiers.reduce(function (s, x) { return s + (Number(x.probability) || 0); }, 0);
+    var lim = state.activity.limits || {};
+    var rows = tiers.map(function (tier) {
+      var pct = Math.round((Number(tier.probability) || 0) * 1000) / 10;
+      var left = tier.stock_left == null ? tier.stock_total : tier.stock_left;
+      return '<div class="rule-line"><span>' + prizeName(tier) + '</span><b>' + pct + '% · 剩 ' + left + "</b></div>";
+    }).join("");
+    card.innerHTML = '<div class="result-glyph">✦</div><p class="rk">概率与库存</p>' +
+      '<div class="rule-list">' + rows +
+      '<div class="rule-line"><span>未中奖</span><b>' + Math.round(Math.max(0, 1 - sum) * 100) + "%</b></div></div>" +
+      '<p class="body">每人 ' + lim.per_user_draws + " 次机会" + (lim.per_user_wins != null ? "，最多中奖 " + lim.per_user_wins + " 次" : "") +
+      "。结果由后端按公示概率与实时库存判定。</p>";
+    modalMode = "rules";
+    modal.classList.remove("hidden");
   }
 
   function flyMeteor(x, y) {
@@ -430,6 +453,8 @@
       setTimeout(layoutAll, 50);
     });
 
+    var rulesBtn = $("rulesBtn");
+    if (rulesBtn) rulesBtn.addEventListener("click", showRules);
     var drawBtn = $("drawBtn");
     if (drawBtn) drawBtn.addEventListener("click", draw);
 
