@@ -1307,3 +1307,35 @@ body.photo-mode #sky{filter:brightness(1.08) saturate(1.12) contrast(1.03)}
   border-color:rgba(255,244,220,.2);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
 }
+
+
+/* ===== CTA：更高透明度 + 毛玻璃磨砂 ===== */
+.cta-shell > .cta{
+  background:linear-gradient(180deg,rgba(255,252,246,.26),rgba(255,236,214,.16) 55%,rgba(240,206,170,.12)) !important;
+  -webkit-backdrop-filter:blur(32px) saturate(140%) brightness(1.08);
+  backdrop-filter:blur(32px) saturate(140%) brightness(1.08);
+  border:1px solid rgba(255,252,246,.5);
+  color:#fffdf7;
+  font-weight:600;
+  text-shadow:0 1px 2px rgba(70,40,10,.45),0 2px 16px rgba(60,30,0,.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.65),
+    inset 0 -10px 22px rgba(235,170,110,.12),
+    0 10px 30px rgba(0,0,0,.32);
+}
+.cta-shell > .cta::before{
+  content:"";display:block !important;position:absolute;inset:0;border-radius:inherit;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  background-size:140px 140px;
+  opacity:.16;
+  mix-blend-mode:overlay;
+}
+.cta-shell > .cta:hover{
+  background:linear-gradient(180deg,rgba(255,246,232,.30),rgba(255,218,172,.20) 60%,rgba(238,176,116,.18)) !important;
+  border-color:rgba(255,255,255,.66);
+}
+.cta-shell > .cta[disabled]{
+  background:linear-gradient(180deg,rgba(255,244,228,.10),rgba(220,190,160,.08)) !important;
+  color:rgba(255,250,242,.45);
+  border-color:rgba(255,255,255,.2);
+}
