@@ -27,6 +27,21 @@ if (galaxy && canvas) {
     galaxy.setPointer(e.clientX - r.left, e.clientY - r.top, true);
   }, { passive: true });
   canvas.addEventListener("pointerleave", function () { galaxy.setPointer(0, 0, false); });
+
+  // drag rotates the whole disc
+  let dragX = null;
+  canvas.addEventListener("pointerdown", function (e) {
+    dragX = e.clientX;
+    canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (dragX == null) return;
+    const dx = e.clientX - dragX;
+    dragX = e.clientX;
+    galaxy.nudge(dx * 0.0045);
+  });
+  canvas.addEventListener("pointerup", function () { dragX = null; });
+  canvas.addEventListener("pointercancel", function () { dragX = null; });
   if (window.ResizeObserver) new ResizeObserver(function () { galaxy.resize(); }).observe(canvas);
 }
 

@@ -134,6 +134,15 @@
       var y = Math.sin(s.a) * rr * 0.56;
       var px = pointer.active ? (pointer.x - W / 2) * 0.014 : 0;
       var py = pointer.active ? (pointer.y - H / 2) * 0.011 : 0;
+      if (pointer.active) {
+        var ddx = x + W / 2 - pointer.x, ddy = y + H / 2 - pointer.y;
+        var dd = Math.sqrt(ddx * ddx + ddy * ddy);
+        if (dd < 130 && dd > 1) {
+          var push = (1 - dd / 130) * 26;
+          x += (ddx / dd) * push;
+          y += (ddy / dd) * push;
+        }
+      }
       s.a += s.w * spin * dt;
       var back = s.a - s.w * spin * 0.045;
       var rr2 = (s.rn) * R * 2 * (1 + s.ecc * Math.cos(back * 2));
@@ -273,6 +282,10 @@
     return {
       resize: resize,
       setPointer: function (x, y, active) { pointer.x = x; pointer.y = y; pointer.active = !!active; },
+      nudge: function (da) {
+        stars.forEach(function (s) { s.a += da; });
+        dust.forEach(function (u) { u.a += da; });
+      },
       setPalette: function (p) { palette = PALETTES[p] ? p : "gold"; buildSprites(); },
       setStarCount: function (n) { starCount = n; seed(); },
       spinUp: function () { targetSpin = 10; },
