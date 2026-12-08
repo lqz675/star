@@ -46,11 +46,20 @@
     <p class="sub" id="subtitle">三步定制星愿符，把愿望交给星光</p>
   </div>
 
-  <div class="wish-card-wrap">
+  <button class="core-hotspot" id="coreHotspot" aria-label="打开定制星愿符">
+    <span class="core-hint">点击星核 · 定制星愿符</span>
+  </button>
+
+  <div class="card-scrim hidden" id="cardScrim" aria-hidden="true"></div>
+
+  <div class="wish-card-wrap collapsed" id="cardWrap">
     <div class="wish-card glass" id="wishCard">
       <div class="hud-head">
         <span class="panel-kicker">定制星愿符</span>
-        <span class="badge" id="comboBadge">27 种组合</span>
+        <span class="hud-head-right">
+          <span class="badge" id="comboBadge">27 种组合</span>
+          <button class="card-close" id="cardClose" aria-label="收起">×</button>
+        </span>
       </div>
 
       <div class="seg-group">
@@ -84,6 +93,7 @@
       </div>
 
       <div class="sigil-line" id="sigilLine">本次星愿符 <strong>好运 · 金色 · 星星</strong></div>
+      <p class="card-tip">点击卡片外收起</p>
     </div>
   </div>
 

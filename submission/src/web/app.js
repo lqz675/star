@@ -93,6 +93,22 @@
   function layoutAll() { document.querySelectorAll(".seg").forEach(layoutSeg); }
 
   function bindSegs() {
+    // collapsible sigil card: opened from the galaxy core
+    (function bindCard() {
+      var wrap = $("cardWrap"), hotspot = $("coreHotspot"), scrim = $("cardScrim"), close = $("cardClose");
+      if (!wrap) return;
+      function setCard(open) {
+        wrap.classList.toggle("collapsed", !open);
+        if (hotspot) hotspot.classList.toggle("gone", open);
+        if (scrim) scrim.classList.toggle("hidden", !open);
+      }
+      if (hotspot) hotspot.addEventListener("click", function () { setCard(true); });
+      if (scrim) scrim.addEventListener("click", function () { setCard(false); });
+      if (close) close.addEventListener("click", function () { setCard(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") setCard(false); });
+      setCard(false);
+    })();
+
     document.querySelectorAll(".seg").forEach(function (seg) {
       var group = seg.dataset.group;
       seg.querySelectorAll(".seg-item").forEach(function (item) {
@@ -536,6 +552,22 @@
   }
 
   function boot() {
+    // collapsible sigil card: opened from the galaxy core
+    (function bindCard() {
+      var wrap = $("cardWrap"), hotspot = $("coreHotspot"), scrim = $("cardScrim"), close = $("cardClose");
+      if (!wrap) return;
+      function setCard(open) {
+        wrap.classList.toggle("collapsed", !open);
+        if (hotspot) hotspot.classList.toggle("gone", open);
+        if (scrim) scrim.classList.toggle("hidden", !open);
+      }
+      if (hotspot) hotspot.addEventListener("click", function () { setCard(true); });
+      if (scrim) scrim.addEventListener("click", function () { setCard(false); });
+      if (close) close.addEventListener("click", function () { setCard(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") setCard(false); });
+      setCard(false);
+    })();
+
     document.querySelectorAll(".seg").forEach(function (seg) {
       var g = seg.dataset.group;
       seg.querySelectorAll(".seg-item").forEach(function (b) {
