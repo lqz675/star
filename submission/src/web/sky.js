@@ -11,9 +11,40 @@ const narrow = () => window.innerWidth < 900;
 
 let astra = null;
 let galaxy = null;
+const useShader = /(?:^|[?&])galaxy=shader(?:&|$)/.test(location.search);
+const glCanvas = document.getElementById("skyGL");
+
+/* ---------- wish screen: optional shader galaxy ---------- */
+if (useShader) {
+  document.body.classList.add("shader-mode");
+}
+
+if (useShader && glCanvas && window.__createShaderGalaxy) {
+  const sg = window.__createShaderGalaxy(glCanvas, { flatten: 0.62, scale: 0.8 });
+  if (sg) {
+    galaxy = {
+      resize: sg.resize,
+      setPointer: function (x, y) { sg.setPointer(x, y); },
+      setPalette: function () {},
+      setView: function () {},
+      setStarCount: function () {},
+      setActive: sg.setActive,
+      nudge: function () {},
+      spinUp: sg.spinUp,
+      idle: sg.idle,
+      bang: sg.bang,
+      reform: sg.reform,
+      stats: sg.stats
+    };
+    window.__galaxy = galaxy;
+    galaxy.setActive(false);
+  } else {
+    document.body.classList.remove("shader-mode");
+  }
+}
 
 /* ---------- wish screen: baked galaxy ---------- */
-if (wishCanvas && window.__createGalaxy) {
+if (!galaxy && wishCanvas && window.__createGalaxy) {
   try {
     galaxy = window.__createGalaxy(wishCanvas, { starCount: 0, reduceMotion: reduce });
     galaxy.setView({ flatten: 0.66, centerY: 0.03, sizeScale: 3.1 });

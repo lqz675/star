@@ -1119,3 +1119,9 @@ section.screen-wish.active{display:block}
   .core-hotspot{width:120px;height:120px}
   .core-hint{font-size:10px}
 }
+
+
+/* v17: optional shader galaxy layer */
+#skyGL{position:absolute;inset:0;width:100%;height:100%;display:none;background:#04060f}
+body.shader-mode #skyGL{display:block}
+body.shader-mode #sky{display:none}
