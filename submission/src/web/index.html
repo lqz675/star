@@ -31,6 +31,7 @@
   <header class="nav wish-nav">
     <div class="brand"><span class="mark">✦</span><span id="brand">星愿池</span></div>
     <div class="nav-actions">
+      <button class="pill-btn" id="treeBtn">心愿树</button>
       <button class="pill-btn" id="rulesBtn">概率公示</button>
       <span class="chip chip--gold"><i class="dot dot--pulse"></i><span id="chanceText">今日剩余 3 次</span></span>
       <button class="avatar" id="avatarBtn" aria-label="我的星愿">
@@ -143,6 +144,34 @@
     </div>
   </div>
 </section>
+
+<!-- 心愿树 -->
+<div class="tree-modal hidden" id="treeModal" role="dialog" aria-modal="true" aria-label="心愿树">
+  <div class="tree-card glass">
+    <button class="card-close tree-close" id="treeClose" aria-label="收起">×</button>
+    <p class="pick-kicker">WISH TREE</p>
+    <h3>心愿树</h3>
+    <p class="tree-sub">每次许愿，都会在树上挂一张吊牌</p>
+    <div class="tree-stage">
+      <div class="tree-glow"></div>
+      <div class="tree-star">✦</div>
+      <div class="tree-body">
+        <span class="tree-tier t1"></span>
+        <span class="tree-tier t2"></span>
+        <span class="tree-tier t3"></span>
+        <span class="tree-tier t4"></span>
+        <span class="tree-trunk"></span>
+        <span class="tree-dot d1"></span><span class="tree-dot d2"></span><span class="tree-dot d3"></span>
+        <span class="tree-dot d4"></span><span class="tree-dot d5"></span><span class="tree-dot d6"></span>
+        <span class="tree-dot d7"></span><span class="tree-dot d8"></span>
+        <span class="tree-orn o1">✦</span><span class="tree-orn o2">❄</span><span class="tree-orn o3">◉</span>
+        <span class="tree-gift g1"></span><span class="tree-gift g2"></span><span class="tree-gift g3"></span>
+      </div>
+      <div class="tree-tags" id="treeTags"></div>
+    </div>
+    <p class="tree-foot"><span id="treeCount">已挂 0 张</span><span class="tree-tip">点击空白处收起</span></p>
+  </div>
+</div>
 
 <!-- 爆炸层 -->
 <div class="boom hidden" id="boom" aria-hidden="true">

@@ -348,6 +348,37 @@
     return "小礼品";
   }
 
+  /* ---------- wish tree ---------- */
+  var TAG_POS = [
+    { left: "1%", top: "16%" }, { right: "1%", top: "22%" },
+    { left: "3%", top: "38%" }, { right: "0%", top: "44%" },
+    { left: "5%", top: "60%" }, { right: "3%", top: "64%" },
+    { left: "8%", top: "78%" }, { right: "6%", top: "82%" }
+  ];
+
+  function openTree() {
+    var modal = $("treeModal"), box = $("treeTags"), count = $("treeCount");
+    if (!modal || !box) return;
+    var items = state.history.slice(-8).reverse();
+    box.innerHTML = items.length
+      ? items.map(function (h, i) {
+          var p = TAG_POS[i % TAG_POS.length];
+          var pos = p.left != null ? "left:" + p.left : "right:" + p.right;
+          var d = h.d.split("-");
+          var dot = h.win ? "#ffd479" : "#7f8aa8";
+          return '<span class="tree-tag" style="' + pos + ";top:" + p.top + ";--dot:" + dot +
+            '"><b>' + h.name + '</b><small>' + d[1] + "/" + d[2] + "</small></span>";
+        }).join("")
+      : '<p class="tree-empty">还没有吊牌，先去许一个愿吧</p>';
+    if (count) count.textContent = "已挂 " + state.history.length + " 张";
+    modal.classList.remove("hidden");
+  }
+
+  function closeTree() {
+    var m = $("treeModal");
+    if (m) m.classList.add("hidden");
+  }
+
   /* ---------- wish rail ---------- */
   function railPrizeColor(i) {
     return ["#ffd479", "#8fd3ff", "#9be2b0", "#ffb4c8"][i % 4];
@@ -581,6 +612,12 @@
     var start = $("startBtn");
     if (start) start.addEventListener("click", enterGame);
     if (location.search.indexOf("skip=1") >= 0) setTimeout(enterGame, 80);
+
+    var treeBtn = $("treeBtn"), treeModal = $("treeModal"), treeClose = $("treeClose");
+    if (treeBtn) treeBtn.addEventListener("click", openTree);
+    if (treeClose) treeClose.addEventListener("click", closeTree);
+    if (treeModal) treeModal.addEventListener("click", function (e) { if (e.target === treeModal) closeTree(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeTree(); });
 
     var rulesBtn = $("rulesBtn");
     if (rulesBtn) rulesBtn.addEventListener("click", showRules);
