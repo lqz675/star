@@ -197,6 +197,7 @@
     var ctx = canvas.getContext("2d", { alpha: false });
     var W = 1, H = 1, dpr = 1, R = 1;
     var TEX = 2048;
+    var liveSprites = [];
     var galaxyTex = null, fieldTex = null;
     var rot = 0, spin = 1, targetSpin = 1;
     var mode = "orbit";
@@ -209,7 +210,46 @@
     var reduce = !!opts.reduceMotion;
     var fps = 60, acc = 0, n = 0, quality = 1;
 
+    function buildSprites() {
+      liveSprites = ["#ffd479", "#fff4d6", "#9fd8ff", "#ffb4c8"].map(function (c) {
+        var cv = document.createElement("canvas");
+        cv.width = cv.height = 24;
+        var g = cv.getContext("2d");
+        var gr = g.createRadialGradient(12, 12, 0, 12, 12, 12);
+        gr.addColorStop(0, "#fff");
+        gr.addColorStop(0.25, c);
+        gr.addColorStop(0.6, c);
+        gr.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = gr; g.fillRect(0, 0, 24, 24);
+        return cv;
+      });
+    }
+
+    var live = [];
+    function seedLive() {
+      live.length = 0;
+      var n = window.innerWidth < 900 ? 700 : 1400;
+      for (var i = 0; i < n; i++) {
+        var t = Math.pow(Math.random(), 0.6);
+        var rr = 0.05 + t * 0.95;
+        var arm = i % 3;
+        var th = arm * (Math.PI * 2 / 3) + Math.log(1 + rr * 4.4) * 3.05 + gauss() * 0.1;
+        var halo = Math.random() < 0.12;
+        live.push({
+          rn: rr + (Math.random() - 0.5) * 0.015,
+          a: halo ? Math.random() * Math.PI * 2 : th,
+          w: (0.16 + 0.5 / (0.5 + rr * 3)) * (0.85 + Math.random() * 0.3),
+          size: 0.5 + Math.random() * 1.1,
+          ci: Math.random() < 0.7 ? 0 : 1 + Math.floor(Math.random() * 3),
+          tw: Math.random() * Math.PI * 2,
+          ecc: 0.01 + Math.random() * 0.05
+        });
+      }
+    }
+
     function build() {
+      buildSprites();
+      seedLive();
       galaxyTex = buildGalaxy(TEX, "gold");
       fieldTex = buildStarField(1024);
       // sample arm positions for the bang particles
@@ -262,6 +302,33 @@
       ctx.globalAlpha = 1;
     }
 
+    function drawLive(dt) {
+      var S = R * (view.sizeScale || 2.35);
+      var Rdisc = S * 0.44;
+      var cy = H * (0.5 + view.centerY);
+      var px = pointer.active && !reduce ? (pointer.x - W / 2) * 0.02 : 0;
+      var py = pointer.active && !reduce ? (pointer.y - H / 2) * 0.016 : 0;
+      ctx.globalCompositeOperation = "lighter";
+      for (var i = 0; i < live.length; i++) {
+        var st = live[i];
+        var rr = st.rn * Rdisc * (1 + st.ecc * Math.cos(st.a * 2));
+        var ang = st.a + rot;
+        var x = W / 2 + Math.cos(ang) * rr + px;
+        var y = cy + Math.sin(ang) * rr * view.flatten + py;
+        if (pointer.active && !reduce) {
+          var dx = x - pointer.x, dy = y - pointer.y;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 110 && d > 1) { var push = (1 - d / 110) * 16; x += dx / d * push; y += dy / d * push; }
+        }
+        var tw = 0.55 + 0.45 * Math.sin(t * 2.4 + st.tw);
+        var size = st.size * (0.9 + 0.25 * tw) * 1.6;
+        ctx.globalAlpha = Math.min(1, tw * 0.45) * (mode === "bang" ? Math.max(0, alphaG) : 1);
+        ctx.drawImage(liveSprites[st.ci], x - size / 2, y - size / 2, size, size);
+        st.a += st.w * spin * (reduce ? 0.3 : 1) * dt;
+      }
+      ctx.globalAlpha = 1;
+    }
+
     function frame(now) {
       if (!active) return;
       var raw = last ? (now - last) / 1000 : 0.016;
@@ -298,6 +365,7 @@
       drawField();
       ctx.globalCompositeOperation = "lighter";
       drawGalaxy();
+      drawLive(dt);
 
       if (mode === "bang") {
         for (var k = 0; k < particles.length; k++) {
