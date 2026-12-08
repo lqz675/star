@@ -198,7 +198,7 @@
     var W = 1, H = 1, dpr = 1, R = 1;
     var TEX = 2048;
     var liveSprites = [];
-    var galaxyTex = null, fieldTex = null;
+    var galaxyTex = null, fieldTex = null, photoTex = null;
     var rot = 0, spin = 1, targetSpin = 1;
     var mode = "orbit";
     var t = 0, last = 0, raf = 0, running = false, active = true;
@@ -247,7 +247,22 @@
       }
     }
 
+    function loadPhoto() {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var c = document.createElement("canvas");
+          c.width = 1600; c.height = 1600;
+          var g = c.getContext("2d");
+          g.drawImage(img, 0, 0, 1600, 1600);
+          photoTex = c;
+        } catch (e) { /* keep procedural */ }
+      };
+      img.src = "/static/assets/galaxy-m51.webp";
+    }
+
     function build() {
+      loadPhoto();
       buildSprites();
       seedLive();
       galaxyTex = buildGalaxy(TEX, "gold");
@@ -288,16 +303,22 @@
     }
 
     function drawGalaxy() {
-      var size = R * (view.sizeScale || 2.35);
+      var size = R * (photoTex ? 2.75 : (view.sizeScale || 2.35));
       var cy = H * (0.5 + view.centerY);
       var px = pointer.active && !reduce ? (pointer.x - W / 2) * 0.02 : 0;
       var py = pointer.active && !reduce ? (pointer.y - H / 2) * 0.016 : 0;
       ctx.save();
       ctx.translate(W / 2 + px, cy + py);
-      ctx.rotate(rot);
-      ctx.scale(1, view.flatten / 0.8);
-      ctx.globalAlpha = alphaG;
-      ctx.drawImage(galaxyTex, -size / 2, -size / 2, size, size);
+      ctx.rotate(rot * (photoTex ? 0.3 : 0.55));
+      if (photoTex) {
+        ctx.scale(1, 0.88);
+        ctx.globalAlpha = alphaG * 0.92;
+        ctx.drawImage(photoTex, -size / 2, -size / 2, size, size);
+      } else {
+        ctx.scale(1, view.flatten / 0.8);
+        ctx.globalAlpha = alphaG;
+        ctx.drawImage(galaxyTex, -size / 2, -size / 2, size, size);
+      }
       ctx.restore();
       ctx.globalAlpha = 1;
     }
@@ -451,7 +472,7 @@
         alphaG = 1;
         particles.length = 0;
         var cx = W / 2, cy = H * (0.5 + view.centerY);
-        var size = R * (view.sizeScale || 2.35);
+        var size = R * (photoTex ? 2.75 : (view.sizeScale || 2.35));
         for (var i = 0; i < samples.length; i++) {
           var s = samples[i];
           var x = cx + s.cos * s.r * size;

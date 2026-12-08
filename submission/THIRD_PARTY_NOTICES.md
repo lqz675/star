@@ -55,3 +55,13 @@ MIT License — see https://github.com/mrdoob/three.js/blob/dev/LICENSE
 - 页面字体为系统字体栈（system-ui / PingFang SC / Microsoft YaHei），不随包分发字体文件。
 - 图标为字符符号（✦ ◈ ❀ ☾ ❋）与 CSS/Canvas 绘制，无第三方图标库。
 - 许愿页的银河贴图为程序化生成，不含任何第三方图片素材。
+
+
+## 4. 星系影像（许愿页背景）
+
+- 对象：Messier 51（涡状星系）与伴星系 NGC 5195
+- 来源：NASA / ESA Hubble Space Telescope，Hubble Heritage Team（STScI/AURA）
+- 文件：`src/web/assets/galaxy-m51.webp`（由公有领域原图裁切、羽化边缘并转为 WebP）
+- 原始文件：Wikimedia Commons `File:Messier51 sRGB.jpg`（标注 Public domain，作者 NASA and European Space Agency）
+- 许可：公有领域（Public domain）。NASA/ESA 影像不受版权保护；本作品仍在页面左下角与本文档中标注来源。
+- 处理说明：以星系核为中心裁切为正方形、径向羽化透明边缘、压缩为 WebP，未改变星系结构。
