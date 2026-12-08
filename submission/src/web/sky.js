@@ -2,6 +2,7 @@
 // then moves into the wish pool frame.
 const canvas = document.getElementById("sky");
 const frame = document.getElementById("frame");
+const wishSky = document.getElementById("wishSky");
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let galaxy = null;
@@ -13,7 +14,7 @@ if (canvas && window.__createGalaxy) {
       starCount: small ? 1700 : 3000,
       reduceMotion: reduce
     });
-    galaxy.setView({ flatten: 0.82, coreScale: 0.92, centerY: 0.14 });
+    galaxy.setView({ flatten: 0.82, coreScale: 0.92, centerY: 0.14, sizeScale: 2.35 });
     window.__galaxy = galaxy;
   } catch (err) {
     console.warn("[galaxy] disabled:", err);
@@ -49,9 +50,11 @@ if (galaxy && canvas) {
 
 // Called by the opening screen: move the same canvas into the pool frame.
 window.__starwishEnter = function () {
-  if (!galaxy || !frame || !canvas) return;
-  if (canvas.parentElement !== frame) frame.insertBefore(canvas, frame.firstChild);
-  galaxy.setView({ flatten: 0.56, coreScale: 0.64, centerY: 0, starCount: window.innerWidth < 900 ? 1000 : 2200 });
+  if (!galaxy || !canvas) return;
+  const host = wishSky || frame;
+  if (!host) return;
+  if (canvas.parentElement !== host) host.insertBefore(canvas, host.firstChild);
+  galaxy.setView({ flatten: 0.66, coreScale: 0.92, centerY: 0.03, sizeScale: 3.1 });
   galaxy.resize();
   galaxy.idle();
 };

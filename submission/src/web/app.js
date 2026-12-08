@@ -114,11 +114,32 @@
   function renderSigil() {
     var text = NAMES[state.wish] + " · " + NAMES[state.color] + " · " + NAMES[state.symbol];
     var line = $("sigilLine");
-    if (line) {
-      line.innerHTML = "本次星愿符 <strong>" + text + "</strong>";
-      var strong = line.querySelector("strong");
-      if (strong) { strong.classList.remove("flash"); void strong.offsetWidth; strong.classList.add("flash"); }
+    if (line) line.innerHTML = "本次星愿符 <strong>" + text + "</strong>";
+
+    if ($("orbWishGlyph")) $("orbWishGlyph").textContent = WISH_GL[state.wish];
+    if ($("orbWishName")) $("orbWishName").textContent = NAMES[state.wish];
+    if ($("orbSymbolGlyph")) $("orbSymbolGlyph").textContent = GL[state.symbol];
+    if ($("orbSymbolName")) $("orbSymbolName").textContent = NAMES[state.symbol];
+    if ($("orbColor")) {
+      var c = SWATCH[state.color];
+      var orb = $("orbColor");
+      orb.style.background = "radial-gradient(circle at 34% 26%, #fff8e6, " + c + " 34%, " + c + " 56%, #090d18 100%)";
+      orb.style.boxShadow = "inset -10px -14px 26px rgba(0,0,0,.55), 0 0 44px " + c + "66";
     }
+    if ($("orbColorName")) $("orbColorName").textContent = NAMES[state.color];
+
+    document.querySelectorAll(".pick-modal").forEach(function (m) {
+      m.querySelectorAll(".pick-opt").forEach(function (b) {
+        b.setAttribute("aria-checked", b.dataset.value === state[m.dataset.group] ? "true" : "false");
+      });
+    });
+  }
+
+  function openPick(group) {
+    var m = $("pick" + group.charAt(0).toUpperCase() + group.slice(1));
+    if (!m) return;
+    renderSigil();
+    m.classList.remove("hidden");
   }
 
   function renderChance() {
@@ -527,6 +548,26 @@
     if (rulesBtn) rulesBtn.addEventListener("click", showRules);
     var drawBtn = $("drawBtn");
     if (drawBtn) drawBtn.addEventListener("click", draw);
+
+    document.querySelectorAll(".planet").forEach(function (pl) {
+      pl.addEventListener("click", function () {
+        var g = pl.dataset.open;
+        openPick(g);
+      });
+    });
+    document.querySelectorAll(".pick-modal").forEach(function (m) {
+      m.addEventListener("click", function (e) { if (e.target === m) m.classList.add("hidden"); });
+      m.querySelectorAll(".pick-opt").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var g = m.dataset.group;
+          state[g] = b.dataset.value;
+          localStorage.setItem("o4_" + g, state[g]);
+          if (g === "color" && window.__starwishPalette) window.__starwishPalette(PALETTE[state.color] || "gold");
+          renderSigil();
+          m.classList.add("hidden");
+        });
+      });
+    });
 
     var admin = $("adminBtn");
     if (admin) admin.addEventListener("click", function () { window.location.href = "/admin"; });

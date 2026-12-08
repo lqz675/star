@@ -23,105 +23,47 @@
   <p class="intro-foot">演示活动 · 所有奖品与数据均为虚构</p>
 </section>
 
-<!-- ============ 2. 许愿（卡片式） ============ -->
+<!-- ============ 2. 许愿（整页银河 + 星球） ============ -->
 <section class="screen screen-wish" id="screenWish" aria-label="许愿">
-  <div class="wish-page">
-    <header class="nav">
-      <div class="brand"><span class="mark">✦</span><span id="brand">星愿池</span></div>
-      <div class="nav-actions">
-        <button class="pill-btn" id="adminBtn">运营工作台</button>
-        <button class="avatar" id="avatarBtn" aria-label="我的星愿">
-          <span class="avatar-mark">✦</span>
-          <span class="avatar-badge mono-num" id="avatarBadge">0</span>
-        </button>
-      </div>
-    </header>
+  <div class="wish-sky" id="wishSky"></div>
+  <div class="wish-veil" aria-hidden="true"></div>
 
-    <section class="hero">
-      <p class="eyebrow"><span class="spark">✦</span><span id="eyebrow">年末大促 · 星愿互动</span></p>
-      <h1 id="title">星愿池</h1>
-      <p class="sub" id="subtitle">把愿望交给星光，抽一张年终星愿卡</p>
-      <div class="hero-chips">
-        <span class="chip chip--gold"><i class="dot dot--pulse"></i><span id="chanceText">今日剩余 3 次</span></span>
-        <span class="chip chip--quiet"><i class="dot dot--live"></i><span id="statusText">活动进行中 · 库存与概率实时公示</span></span>
-      </div>
-      <p class="hero-prize" id="heroPrize">本期最高奖：50 新元心愿券 · 每天 3 次机会</p>
-    </section>
+  <header class="nav wish-nav">
+    <div class="brand"><span class="mark">✦</span><span id="brand">星愿池</span></div>
+    <div class="nav-actions">
+      <button class="pill-btn" id="rulesBtn">概率公示</button>
+      <span class="chip chip--gold"><i class="dot dot--pulse"></i><span id="chanceText">今日剩余 3 次</span></span>
+      <button class="avatar" id="avatarBtn" aria-label="我的星愿">
+        <span class="avatar-mark">✦</span>
+        <span class="avatar-badge mono-num" id="avatarBadge">0</span>
+      </button>
+    </div>
+  </header>
 
-    <section class="stage">
-      <div class="frame glass" id="frame">
-        <div class="frame-scrim" aria-hidden="true"></div>
+  <div class="wish-intro">
+    <p class="eyebrow"><span class="spark">✦</span><span id="eyebrow">年末大促 · 星愿互动</span></p>
+    <h1 id="title">星愿池</h1>
+    <p class="sub" id="subtitle">点亮三颗星球，把愿望交给星光</p>
+  </div>
 
-        <div class="frame-hud">
-          <div class="hud-card">
-            <div class="hud-head">
-              <span class="panel-kicker" id="panelKicker">定制星愿符</span>
-              <span class="badge" id="comboBadge">27 种组合</span>
-            </div>
+  <div class="planets" id="planets">
+    <button class="planet" data-open="wish" aria-label="选择愿望">
+      <span class="orb orb--wish"><span class="orb-ring"></span><span class="orb-glyph" id="orbWishGlyph">✦</span></span>
+      <span class="planet-meta"><b>01 愿望</b><span id="orbWishName">好运</span></span>
+    </button>
+    <button class="planet" data-open="color" aria-label="选择星光">
+      <span class="orb orb--color" id="orbColor"><span class="orb-ring"></span><span class="orb-core"></span></span>
+      <span class="planet-meta"><b>02 星光</b><span id="orbColorName">金色</span></span>
+    </button>
+    <button class="planet" data-open="symbol" aria-label="选择星愿符">
+      <span class="orb orb--symbol"><span class="orb-ring"></span><span class="orb-glyph" id="orbSymbolGlyph">✦</span></span>
+      <span class="planet-meta"><b>03 星符</b><span id="orbSymbolName">星星</span></span>
+    </button>
+  </div>
 
-            <div class="seg-group">
-              <div class="seg-label"><span class="idx">01</span><span id="labelWish">选一个愿望</span></div>
-              <div class="seg" role="radiogroup" data-group="wish">
-                <span class="seg-thumb"></span>
-                <button class="seg-item" role="radio" aria-checked="true" data-value="luck"><span class="sym">✦</span><span class="seg-text">好运</span></button>
-                <button class="seg-item" role="radio" aria-checked="false" data-value="wealth"><span class="sym">◈</span><span class="seg-text">暴富</span></button>
-                <button class="seg-item" role="radio" aria-checked="false" data-value="love"><span class="sym">❀</span><span class="seg-text">心动</span></button>
-              </div>
-            </div>
-
-            <div class="seg-group">
-              <div class="seg-label"><span class="idx">02</span><span id="labelColor">挑一束星光</span></div>
-              <div class="seg" role="radiogroup" data-group="color">
-                <span class="seg-thumb"></span>
-                <button class="seg-item" role="radio" aria-checked="true" data-value="gold"><i class="sw" style="background:#ffd479;color:#ffd479"></i><span class="seg-text">金色</span></button>
-                <button class="seg-item" role="radio" aria-checked="false" data-value="ice"><i class="sw" style="background:#8fd3ff;color:#8fd3ff"></i><span class="seg-text">星蓝</span></button>
-                <button class="seg-item" role="radio" aria-checked="false" data-value="rose"><i class="sw" style="background:#ffb4c8;color:#ffb4c8"></i><span class="seg-text">霞粉</span></button>
-              </div>
-            </div>
-
-            <div class="seg-group">
-              <div class="seg-label"><span class="idx">03</span><span id="labelSymbol">盖一枚星愿符</span></div>
-              <div class="seg" role="radiogroup" data-group="symbol">
-                <span class="seg-thumb"></span>
-                <button class="seg-item" role="radio" aria-checked="true" data-value="star"><i class="sym">✦</i></button>
-                <button class="seg-item" role="radio" aria-checked="false" data-value="moon"><i class="sym">☾</i></button>
-                <button class="seg-item" role="radio" aria-checked="false" data-value="bloom"><i class="sym">❋</i></button>
-              </div>
-            </div>
-
-            <div class="sigil-line" id="sigilLine">本次星愿符 <strong>好运 · 金色 · 星星</strong></div>
-          </div>
-        </div>
-
-        <div class="frame-bottom">
-          <span class="cta-shell"><button class="cta" id="drawBtn"><span class="star">✦</span><span id="drawLabel">投下星愿</span></button></span>
-          <p class="frame-hint" id="frameHint">移动鼠标推开星尘 · 拖动旋转星池</p>
-          <p class="frame-note" id="fairNote">愿望、星光与星符只影响星愿卡的样子，不影响中奖概率</p>
-        </div>
-      </div>
-
-      <aside class="rail">
-        <div class="card glass">
-          <div class="card-head"><h2 id="prizesTitle">奖品与概率</h2><button class="ghost-link" id="rulesBtn">规则与概率</button></div>
-          <div id="prizeList"></div>
-          <div class="no-prize"><span id="noPrizeLabel">未中奖概率</span><b class="mono-num" id="noPrizeOdds">44%</b></div>
-        </div>
-
-        <div class="card glass">
-          <div class="card-head"><h2 id="albumTitle">星愿册</h2><span class="badge mono-num" id="railAlbumCount">0/3</span></div>
-          <div class="album-slots" id="railAlbumSlots"></div>
-          <div class="album-meta"><span id="albumNote">今天用 3 种星愿符解锁「星河卡」</span><b id="railStreak">连续 1 天</b></div>
-        </div>
-
-        <div class="card glass">
-          <div class="card-head"><h2 id="calTitle">星愿日历</h2><span class="ghost-link" id="railCalRange">12/7–12/12</span></div>
-          <div class="cal" id="railCal"></div>
-          <p class="micro" id="calNote">每天 0 点刷新机会，明天再来点亮下一颗星。</p>
-        </div>
-      </aside>
-    </section>
-
-    <p class="foot" id="foot">星愿池 · 演示活动，所有奖品与数据均为虚构</p>
+  <div class="wish-cta">
+    <span class="cta-shell"><button class="cta" id="drawBtn"><span class="star">✦</span><span id="drawLabel">许下星愿</span></button></span>
+    <p class="sigil-line" id="sigilLine">本次星愿符 <strong>好运 · 金色 · 星星</strong></p>
   </div>
 </section>
 
@@ -164,6 +106,48 @@
     </div>
   </div>
 </section>
+
+<!-- 选择层：愿望 -->
+<div class="pick-modal hidden" id="pickWish" data-group="wish" role="dialog" aria-modal="true" aria-label="选择愿望">
+  <div class="pick-card glass">
+    <p class="pick-kicker">01 · 愿望</p>
+    <h3>选一个愿望</h3>
+    <div class="pick-options">
+      <button class="pick-opt" data-value="luck"><span class="pick-sym">✦</span><b>好运</b><small>愿万事顺遂</small></button>
+      <button class="pick-opt" data-value="wealth"><span class="pick-sym">◈</span><b>暴富</b><small>愿钱包鼓鼓</small></button>
+      <button class="pick-opt" data-value="love"><span class="pick-sym">❀</span><b>心动</b><small>愿所遇皆甜</small></button>
+    </div>
+    <p class="pick-tip">点击空白处取消</p>
+  </div>
+</div>
+
+<!-- 选择层：星光 -->
+<div class="pick-modal hidden" id="pickColor" data-group="color" role="dialog" aria-modal="true" aria-label="选择星光">
+  <div class="pick-card glass">
+    <p class="pick-kicker">02 · 星光</p>
+    <h3>挑一束星光</h3>
+    <div class="pick-options">
+      <button class="pick-opt" data-value="gold"><span class="pick-dot" style="--c:#ffd479"></span><b>金色</b><small>暖金 · 星愿</small></button>
+      <button class="pick-opt" data-value="ice"><span class="pick-dot" style="--c:#8fd3ff"></span><b>星蓝</b><small>冷蓝 · 静谧</small></button>
+      <button class="pick-opt" data-value="rose"><span class="pick-dot" style="--c:#ffb4c8"></span><b>霞粉</b><small>柔粉 · 心动</small></button>
+    </div>
+    <p class="pick-tip">点击空白处取消</p>
+  </div>
+</div>
+
+<!-- 选择层：星符 -->
+<div class="pick-modal hidden" id="pickSymbol" data-group="symbol" role="dialog" aria-modal="true" aria-label="选择星愿符">
+  <div class="pick-card glass">
+    <p class="pick-kicker">03 · 星符</p>
+    <h3>盖一枚星愿符</h3>
+    <div class="pick-options">
+      <button class="pick-opt" data-value="star"><span class="pick-sym">✦</span><b>星星</b><small>向上 · 指引</small></button>
+      <button class="pick-opt" data-value="moon"><span class="pick-sym">☾</span><b>月亮</b><small>圆满 · 温柔</small></button>
+      <button class="pick-opt" data-value="bloom"><span class="pick-sym">❋</span><b>花开</b><small>绽放 · 好事</small></button>
+    </div>
+    <p class="pick-tip">点击空白处取消</p>
+  </div>
+</div>
 
 <!-- 爆炸层 -->
 <div class="boom hidden" id="boom" aria-hidden="true">

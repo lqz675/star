@@ -205,7 +205,7 @@
     var particles = [];
     var samples = [];
     var pointer = { x: 0, y: 0, active: false };
-    var view = { flatten: 0.8, coreScale: 1, centerY: 0 };
+    var view = { flatten: 0.8, coreScale: 1, centerY: 0, sizeScale: 2.35 };
     var reduce = !!opts.reduceMotion;
     var fps = 60, acc = 0, n = 0, quality = 1;
 
@@ -248,7 +248,7 @@
     }
 
     function drawGalaxy() {
-      var size = R * 2.35;
+      var size = R * (view.sizeScale || 2.35);
       var cy = H * (0.5 + view.centerY);
       var px = pointer.active && !reduce ? (pointer.x - W / 2) * 0.02 : 0;
       var py = pointer.active && !reduce ? (pointer.y - H / 2) * 0.016 : 0;
@@ -363,6 +363,7 @@
         if (typeof v.flatten === "number") view.flatten = v.flatten;
         if (typeof v.coreScale === "number") view.coreScale = v.coreScale;
         if (typeof v.centerY === "number") view.centerY = v.centerY;
+        if (typeof v.sizeScale === "number") view.sizeScale = v.sizeScale;
       },
       setActive: function (v) {
         active = !!v;
@@ -382,7 +383,7 @@
         alphaG = 1;
         particles.length = 0;
         var cx = W / 2, cy = H * (0.5 + view.centerY);
-        var size = R * 2.35;
+        var size = R * (view.sizeScale || 2.35);
         for (var i = 0; i < samples.length; i++) {
           var s = samples[i];
           var x = cx + s.cos * s.r * size;
