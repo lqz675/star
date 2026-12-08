@@ -79,6 +79,7 @@
       var el = $("screen" + n);
       if (el) el.classList.toggle("active", n.toLowerCase() === name);
     });
+    if (window.__galaxy) window.__galaxy.setActive(name !== "me");
   }
 
   /* ---------- segs ---------- */
@@ -545,6 +546,16 @@
 
     window.addEventListener("resize", function () { layoutAll(); });
     refreshActivity().then(refreshMe).then(function () { renderMe(); });
+
+    if (location.search.indexOf("debug=1") >= 0) {
+      var dbg = document.createElement("div");
+      dbg.className = "perf-hud";
+      document.body.appendChild(dbg);
+      setInterval(function () {
+        var st = window.__galaxy && window.__galaxy.stats ? window.__galaxy.stats() : null;
+        if (st) dbg.textContent = st.fps + " fps · " + st.stars + " stars · " + st.mode + (st.active ? "" : " · paused");
+      }, 500);
+    }
     setInterval(function () { refreshActivity().then(refreshMe); }, 20000);
   }
 

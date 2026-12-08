@@ -911,3 +911,19 @@ section.screen-wish.active{display:block}
   .wish-page .hud-head .badge{font-size:9px;padding:2px 7px}
   .wish-page .hud-card .sigil-line{font-size:10px}
 }
+
+
+/* ===== v10: perf + mobile ergonomics ===== */
+.wish-page{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+@media (max-width:1000px){
+  .wish-page .hud-card .seg-item{height:34px}
+  .wish-page .nav{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+}
+.perf-hud{
+  position:fixed;left:10px;top:10px;z-index:9999;padding:5px 9px;border-radius:8px;
+  font:11px/1.4 ui-monospace,Consolas,monospace;color:#9ff0c4;
+  background:rgba(3,6,16,.78);border:1px solid rgba(120,255,190,.25);pointer-events:none;
+}
+@media (prefers-reduced-motion:reduce){
+  .hover-glow{display:none}
+}

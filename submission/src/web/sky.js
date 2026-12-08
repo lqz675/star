@@ -9,7 +9,7 @@ let galaxy = null;
 if (canvas && window.__createGalaxy) {
   try {
     galaxy = window.__createGalaxy(canvas, {
-      starCount: window.innerWidth < 900 ? 1300 : 3400,
+      starCount: window.innerWidth < 900 ? 1000 : 2200,
       reduceMotion: reduce
     });
     window.__galaxy = galaxy;
