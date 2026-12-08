@@ -59,9 +59,10 @@ MIT License — see https://github.com/mrdoob/three.js/blob/dev/LICENSE
 
 ## 4. 星系影像（许愿页背景）
 
-- 对象：Messier 51（涡状星系）与伴星系 NGC 5195
-- 来源：NASA / ESA Hubble Space Telescope，Hubble Heritage Team（STScI/AURA）
-- 文件：`src/web/assets/galaxy-m51.webp`（由公有领域原图裁切、羽化边缘并转为 WebP）
-- 原始文件：Wikimedia Commons `File:Messier51 sRGB.jpg`（标注 Public domain，作者 NASA and European Space Agency）
-- 许可：公有领域（Public domain）。NASA/ESA 影像不受版权保护；本作品仍在页面左下角与本文档中标注来源。
-- 处理说明：以星系核为中心裁切为正方形、径向羽化透明边缘、压缩为 WebP，未改变星系结构。
+- 对象：M101（风车星系，Pinwheel Galaxy）
+- 来源：ESA/Hubble & NASA；原始数据项目负责人 K.D. Kuntz、F. Bresolin、J. Trauger、J. Mould、Y.-H. Chu；图像处理 Davide De Martin（ESA/Hubble）
+- 原始文件：Wikimedia Commons `File:M101 hires STScI-PRC2006-10a.jpg`（ESA/Hubble `heic0602a`）
+- 许可：**CC BY 4.0**（https://creativecommons.org/licenses/by/4.0/）
+- 文件：`src/web/assets/galaxy-m101.webp`
+- 处理（已注明改动）：以星系核为中心裁切为正方形、径向羽化边缘、压缩为 WebP，未改变星系结构
+- 署名位置：页面左下角「星系影像：ESA/Hubble & NASA · M101（CC BY 4.0）」

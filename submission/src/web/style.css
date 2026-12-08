@@ -1139,3 +1139,7 @@ body.shader-mode #sky{display:none}
 .wish-intro h1{text-shadow:0 4px 30px rgba(3,5,12,.75),0 1px 0 rgba(255,255,255,.15)}
 .wish-intro .sub{color:#e6ecff;text-shadow:0 2px 14px rgba(3,5,12,.9)}
 .wish-intro .eyebrow{text-shadow:0 2px 12px rgba(3,5,12,.9)}
+
+
+/* v19: photograph grade */
+body.photo-mode #sky{filter:brightness(1.08) saturate(1.12) contrast(1.03)}
