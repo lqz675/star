@@ -536,6 +536,12 @@
   }
 
   function boot() {
+    document.querySelectorAll(".seg").forEach(function (seg) {
+      var g = seg.dataset.group;
+      seg.querySelectorAll(".seg-item").forEach(function (b) {
+        b.setAttribute("aria-checked", b.dataset.value === state[g] ? "true" : "false");
+      });
+    });
     renderSigil();
     bindSegs();
     layoutAll();
@@ -548,26 +554,6 @@
     if (rulesBtn) rulesBtn.addEventListener("click", showRules);
     var drawBtn = $("drawBtn");
     if (drawBtn) drawBtn.addEventListener("click", draw);
-
-    document.querySelectorAll(".planet").forEach(function (pl) {
-      pl.addEventListener("click", function () {
-        var g = pl.dataset.open;
-        openPick(g);
-      });
-    });
-    document.querySelectorAll(".pick-modal").forEach(function (m) {
-      m.addEventListener("click", function (e) { if (e.target === m) m.classList.add("hidden"); });
-      m.querySelectorAll(".pick-opt").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var g = m.dataset.group;
-          state[g] = b.dataset.value;
-          localStorage.setItem("o4_" + g, state[g]);
-          if (g === "color" && window.__starwishPalette) window.__starwishPalette(PALETTE[state.color] || "gold");
-          renderSigil();
-          m.classList.add("hidden");
-        });
-      });
-    });
 
     var admin = $("adminBtn");
     if (admin) admin.addEventListener("click", function () { window.location.href = "/admin"; });
