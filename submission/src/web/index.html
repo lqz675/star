@@ -25,7 +25,7 @@
 
 <!-- ============ 2. 许愿（整页银河 + 星球） ============ -->
 <section class="screen screen-wish" id="screenWish" aria-label="许愿">
-  <div class="wish-sky" id="wishSky"><canvas id="skyGL"></canvas><canvas id="sky" aria-label="银河，可拖动旋转"></canvas></div>
+  <div class="wish-sky" id="wishSky"><canvas id="sky" aria-label="银河，可拖动旋转"></canvas></div>
   <div class="wish-veil" aria-hidden="true"></div>
 
   <header class="nav wish-nav">
@@ -97,8 +97,6 @@
       <p class="card-tip">点击卡片外收起</p>
     </div>
   </div>
-
-  <p class="sky-credit">星系影像：ESA/Hubble &amp; NASA · M101（CC BY 4.0）</p>
 
   <div class="wish-cta">
     <span class="cta-shell"><button class="cta" id="drawBtn"><span class="star">✦</span><span id="drawLabel">许下星愿</span></button></span>
@@ -190,7 +188,6 @@
 
 <script src="/static/fx.js"></script>
 <script src="/static/galaxy.js"></script>
-<script src="/static/shader-galaxy.js"></script>
 <script src="/static/app.js"></script>
 <script type="module" src="/static/sky.js"></script>
 </body>

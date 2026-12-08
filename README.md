@@ -66,7 +66,7 @@ tools/                 官方 checker、submission_check、评测输入
 
 ## 第三方组件
 
-开场页星空由 MIT 许可的 [starflow](https://github.com/Win-Hao/starflow) 渲染（内置 three.js 与 postprocessing）；许愿页银河为自研程序化生成（`?galaxy=photo` 可切换为 ESA/Hubble & NASA 的 M101 影像，CC BY 4.0），实时星层为自研 Canvas 2D。详见 [submission/THIRD_PARTY_NOTICES.md](submission/THIRD_PARTY_NOTICES.md)。
+开场页星空由 MIT 许可的 [starflow](https://github.com/Win-Hao/starflow) 渲染（内置 three.js 与 postprocessing）；许愿页银河为自研程序化生成，实时星层为自研 Canvas 2D。详见 [submission/THIRD_PARTY_NOTICES.md](submission/THIRD_PARTY_NOTICES.md)。
 
 ## 声明
 
