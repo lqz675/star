@@ -1339,3 +1339,24 @@ body.photo-mode #sky{filter:brightness(1.08) saturate(1.12) contrast(1.03)}
   color:rgba(255,250,242,.45);
   border-color:rgba(255,255,255,.2);
 }
+
+
+/* ===== 开场标题：半透明玻璃字 + 高光 + 流光 ===== */
+.intro-title{
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.50) 0%,rgba(255,255,255,.14) 34%,rgba(255,255,255,0) 48%),
+    linear-gradient(112deg,rgba(255,255,255,.97) 0%,rgba(196,224,255,.88) 18%,rgba(255,255,255,.80) 40%,rgba(255,218,158,.92) 66%,rgba(255,248,232,.97) 100%);
+  background-size:100% 100%,220% 100%;
+  background-position:0 0,0% 50%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.16);
+  filter:drop-shadow(0 2px 1px rgba(0,0,0,.35)) drop-shadow(0 14px 42px rgba(110,150,255,.26));
+  animation:title-sheen 11s linear infinite;
+}
+@keyframes title-sheen{
+  0%{background-position:0 0,0% 50%}
+  100%{background-position:0 0,220% 50%}
+}
+@media (prefers-reduced-motion:reduce){
+  .intro-title{animation:none}
+}
