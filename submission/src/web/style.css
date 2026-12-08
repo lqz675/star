@@ -231,7 +231,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   height:58px;padding:0 32px 0 24px;border-radius:var(--r-pill);
   font-size:16.5px;font-weight:650;letter-spacing:.03em;color:#1b1305;
   background:linear-gradient(180deg,#fff0c8 0%,#ffd479 42%,#f0b64a 78%,#cf8f27 100%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 8px rgba(120,70,0,.32),var(--shadow-cta);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 8px rgba(120,70,0,.32),
+             inset 0 0 16px rgba(255,255,255,.18), var(--shadow-cta);
   transition:transform var(--dur-2) var(--ease-spring),box-shadow var(--dur-2) var(--ease-out),filter var(--dur-2);
 }
 .cta::before{
@@ -807,3 +808,52 @@ section.screen-me > *{position:relative;z-index:1}
 .rule-line{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;font-size:12.5px;color:var(--ink-2);border-bottom:1px dashed rgba(255,255,255,.07)}
 .rule-line:last-child{border-bottom:0}
 .rule-line b{color:#ffe9b8;font-weight:600;font-variant-numeric:tabular-nums}
+
+
+/* ===== v7: AI-Studio style edge light on the CTA ===== */
+@property --cta-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* kill the old soft halo; the shell now owns the glow */
+.cta::before{display:none !important}
+
+.cta-shell{
+  position:relative;display:inline-flex;border-radius:999px;padding:4px;isolation:isolate;
+  background:
+    conic-gradient(from calc(var(--cta-angle) * 1.45),
+      transparent 0deg 306deg, rgba(255,255,255,.98) 339deg, rgba(255,255,255,.4) 349deg, transparent 360deg),
+    conic-gradient(from calc(var(--cta-angle) * 1.45 + 180deg),
+      transparent 0deg 322deg, rgba(255,255,255,.75) 347deg, transparent 360deg),
+    conic-gradient(from var(--cta-angle),
+      #8fd3ff 0deg, #a18bff 62deg, #ffd479 128deg, #fff6df 176deg,
+      #ffd479 226deg, #ff9ec4 282deg, #8fd3ff 330deg, #8fd3ff 360deg);
+  animation:cta-edge 5.4s linear infinite;
+  transition:filter .35s ease, transform .2s cubic-bezier(.2,.9,.25,1.05);
+}
+.cta-shell::before{
+  content:"";position:absolute;inset:-9px;border-radius:inherit;z-index:-1;
+  background:inherit;filter:blur(18px) saturate(150%);opacity:.55;
+  transition:opacity .35s ease,filter .35s ease;
+}
+.cta-shell:hover{animation-duration:2.1s;filter:saturate(1.2) brightness(1.04)}
+.cta-shell:hover::before{opacity:.95;filter:blur(22px) saturate(170%)}
+.cta-shell:active{transform:scale(.985)}
+.cta-shell:focus-within{outline:none}
+.cta-shell .cta{position:relative;z-index:1}
+
+/* liquid sheen sweeping across the capsule on hover */
+.cta{overflow:hidden}
+.cta::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:linear-gradient(112deg, transparent 38%, rgba(255,255,255,.42) 48%, rgba(255,255,255,.08) 53%, transparent 60%);
+  transform:translateX(-135%);opacity:0;mix-blend-mode:screen;
+  transition:transform .85s cubic-bezier(.2,.7,.2,1), opacity .3s ease;
+}
+.cta-shell:hover .cta::after{transform:translateX(135%);opacity:1}
+
+/* keep the label above the sheen */
+.cta > *{position:relative;z-index:3}
+
+@media (prefers-reduced-motion: reduce){
+  .cta-shell{animation:none}
+  .cta::after{display:none}
+}
