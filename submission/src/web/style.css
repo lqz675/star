@@ -606,8 +606,8 @@ body{background:radial-gradient(1200px 800px at 50% -10%,#0d1633 0%,#05070f 60%,
 /* intro */
 section.screen-intro{display:none;place-items:center}
 section.screen-intro.active{display:grid}
-.screen-intro #sky{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:auto;cursor:grab;touch-action:none}
-.screen-intro #sky:active{cursor:grabbing}
+.screen-intro #skyIntro{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:auto;cursor:grab;touch-action:none}
+.screen-intro #skyIntro:active{cursor:grabbing}
 
 /* wish */
 section.screen-wish{padding:0 20px 14px}

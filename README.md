@@ -66,7 +66,7 @@ tools/                 官方 checker、submission_check、评测输入
 
 ## 第三方组件
 
-消费者页的星系与爆炸效果为自研 Canvas 2D 引擎（`submission/src/web/galaxy.js`），无第三方运行时依赖，详见 [submission/THIRD_PARTY_NOTICES.md](submission/THIRD_PARTY_NOTICES.md)。
+开场页星空由 MIT 许可的 [starflow](https://github.com/Win-Hao/starflow) 渲染（内置 three.js 与 postprocessing），许愿页银河为自研 Canvas 2D 引擎（`submission/src/web/galaxy.js`）。详见 [submission/THIRD_PARTY_NOTICES.md](submission/THIRD_PARTY_NOTICES.md)。
 
 ## 声明
 

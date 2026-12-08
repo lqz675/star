@@ -8,7 +8,7 @@
 python3 src/server.py --port 8000
 ```
 
-Windows 上把 `python3` 换成 `python`。Python 端只需要 3.9+ 标准库；页面内的星系引擎为自研 Canvas 2D（`web/galaxy.js`），不需要联网安装。
+Windows 上把 `python3` 换成 `python`。Python 端只需要 3.9+ 标准库；开场星空内置 MIT 许可的 starflow（`web/vendor/starflow.js`），许愿页银河为自研 Canvas 2D（`web/galaxy.js`），不需要联网安装。
 
 - 消费者页面：http://127.0.0.1:8000/
 - 运营工作台：http://127.0.0.1:8000/admin
