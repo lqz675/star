@@ -22,10 +22,10 @@ const INTRO = {
 };
 
 const GAME = () => ({
-  starCount: narrow() ? 1800 : 2800,
+  starCount: narrow() ? 1800 : 3200,
   backgroundRatio: 0.16,
   palette: "gold",
-  size: narrow() ? 1.7 : 1.82,
+  size: narrow() ? 1.7 : 1.9,
   scatter: 0.041,
   rotationDepth: 1.4,
   seed: 0
@@ -59,8 +59,8 @@ function config(mode) {
     ambientColor: "#222a44",
     ambientOpacity: 0.45,
     vignette: 0.9,
-    center: [0, -0.06],
-    fillX: 0.96,
+    center: [0, -0.04],
+    fillX: 0.98,
     fillY: 1.0,
     quality: narrow() ? "lite" : "full"
   };
